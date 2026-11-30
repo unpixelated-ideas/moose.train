@@ -2107,7 +2107,7 @@
       <p class="search-loading-note" data-i18n="firstSearchLoadNote">This only takes a moment on your first search.</p>
     </div>
   </div>
-  <script src="supporting_files/assets/njt_fares.js?v=1f91a37da16b3a55"></script>
+  <script src="supporting_files/assets/njt_fares.js?v=4fb9378320415ea3"></script>
   <script>
     const CSV_PATH = "moose_train_schedule.csv";
     const SHORTLIST_STORAGE_KEY = "moose.train.shortlist";
@@ -7027,11 +7027,12 @@
       if (!Number.isFinite(retrieved) || retrieved > Date.now() + 86400000 || Date.now() - retrieved > 30 * 86400000) return null;
       if (legs.length === 2 && legs[0].toId !== legs[1].fromId) return null;
       if (legs.length === 2) {
-        const routes = legs.map(leg => leg.trip.staticRouteId);
+        const services = legs.map(leg => leg.trip.service);
+        const hasCorridor = services.includes("Northeast Corridor");
         if (legs[0].toId === "SEC") {
-          if (!(routes[0] === "10" && ["6", "14"].includes(routes[1])) &&
-              !(routes[1] === "10" && ["6", "14"].includes(routes[0]))) return null;
-        } else if (!routes.every(id => id === "10")) return null;
+          if (!hasCorridor || !services.some(service => ["Port Jervis Line", "Pascack Valley Line"].includes(service))) return null;
+        } else if (!(hasCorridor && legs[0].toId === "PJC" && services.includes("Princeton Shuttle")) &&
+                   !services.every(service => service === "Northeast Corridor")) return null;
       }
       const from = legs[0].fromId, to = legs[legs.length - 1].toId;
       const quote = data.fares?.[`${from}>${to}`];

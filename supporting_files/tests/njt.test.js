@@ -31,7 +31,7 @@ run(`
     'NJT_142>NJT_63':{amountCents:1200,viaSecaucusOnly:false},
     'NYP>EWR':{amountCents:1800,viaSecaucusOnly:false},
   }};
-  const njtLeg = (fromId,toId) => ({fromId,toId,trip:{agency:'NJ Transit',service:'Northeast Corridor',staticRouteId:fromId==='NJT_123'||toId==='NJT_123'?'6':'10'}});
+  const njtLeg = (fromId,toId) => ({fromId,toId,trip:{agency:'NJ Transit',service:fromId==='NJT_123'||toId==='NJT_123'?'Port Jervis Line':'Northeast Corridor',staticRouteId:'renumbered'}});
 `);
 for (const pair of [['NYP','TRE'],['NJT_123','NYP'],['NJT_142','NJT_63']]) {
   context.pair = pair;
@@ -50,7 +50,7 @@ run(`window.MOOSE_NJT_FARES.fares['NJT_123>NYP'].viaSecaucusOnly = true;`);
 assert.equal(run(`calculateNjtFare([njtLeg('NJT_123','NYP')])`),null,'Preserve source applicability restrictions');
 assert(run(`calculateNjtFare([njtLeg('NJT_123','SEC'),njtLeg('SEC','NYP')])`));
 run(`window.MOOSE_NJT_FARES.fares['NJT_123>NJT_142']={amountCents:2000,viaSecaucusOnly:false};`);
-assert.equal(run(`calculateNjtFare([njtLeg('NJT_123','SEC'),{...njtLeg('SEC','NJT_142'),trip:{agency:'NJ Transit',staticRouteId:'14'}}])`),null,'Unreviewed West of Hudson transfer patterns remain unpriced');
+assert.equal(run(`calculateNjtFare([njtLeg('NJT_123','SEC'),{...njtLeg('SEC','NJT_142'),trip:{agency:'NJ Transit',service:'Pascack Valley Line',staticRouteId:'renumbered'}}])`),null,'Unreviewed West of Hudson transfer patterns remain unpriced');
 run(`window.MOOSE_NJT_FARES.retrievedAt = new Date(Date.now() - 31*86400000).toISOString();`);
 assert.equal(run(`calculateNjtFare([njtLeg('NYP','TRE')])`),null,'Stale fare data does not silently persist');
 run(`window.MOOSE_NJT_FARES = null;`);
@@ -79,5 +79,34 @@ for (const lang of ['en','ko','es']) {
   context.lang=lang;
   assert(run(`faqContent[lang].find(f=>f.id==='what-areas-does-moose-train-currently-support').content.includes('Port Jervis')`));
   assert(run(`Boolean(translations[lang].fareUnavailable)`));
+}
+// Use the actual schedule and fare snapshot, with the clock pinned so this can
+// still run after the snapshot expires.
+context.Date = class extends Date {
+  static now() { return Date.parse(fareData.retrievedAt); }
+};
+context.snapshot = fareData;
+run('window.MOOSE_NJT_FARES = snapshot');
+for (const [from, to] of [['NYP', 'NJT_124'], ['NJT_124', 'NYP']]) {
+  context.from = from;
+  context.to = to;
+  context.testDate = serviceDateForGroups(
+    [directTrips(from, 'PJC', 'NJ Transit'), directTrips('PJC', to, 'NJ Transit')],
+    calendar, {label:'Princeton via Princeton Junction'},
+  );
+  assert(run(`
+    (() => {
+      const date = dateFromIso(testDate);
+      const selection = id => ({id: id === 'NYP' ? 'NYC_RAIL' : id});
+      return findRoutesForStationSelection(selection(from), selection(to), 420, 'depart', date).some(route => {
+        if (route.legs.length !== 2 || route.legs[0].toId !== 'PJC') return false;
+        const fare = calculateRouteFare(route);
+        return fare?.through &&
+          fare.amountCents === snapshot.fares[from + '>' + to]?.amountCents &&
+          renderRoute(route, 420, 'depart', date, 'princeton', false)
+            .includes('<span class="fare-summary">' + formatFareAmount(fare));
+      });
+    })()
+  `), `${from} → ${to} should display a through fare via Princeton Junction`);
 }
 console.log('NJ Transit fares, station identities, source isolation, Amtrak corridor coverage, and one-transfer searches passed');

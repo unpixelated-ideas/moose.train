@@ -68,9 +68,13 @@ The browser uses one origin/destination through fare for eligible NJ Transit
 connections, rather than summing two tickets. At Secaucus, only the reviewed
 Northeast Corridor ↔ Port Jervis/Pascack Valley pattern is priced. Unreviewed
 West of Hudson-to-West of Hudson transfer patterns remain unpriced. Other
-same-corridor changes retain the origin/destination fare. Source restrictions
-requiring travel via Secaucus are preserved. Mixed-operator prices are totaled
-only when every component is known; Amtrak fare links remain available.
+same-corridor changes retain the origin/destination fare.
+The Northeast Corridor and Princeton Shuttle connection at Princeton Junction
+uses a corroborated through fare in either direction. Transfer rules use the
+importer's service names so seasonal GTFS route ID changes do not affect them.
+Source restrictions requiring travel via Secaucus are preserved. Mixed-operator
+prices are totaled only when every component is known, and Amtrak fare links
+remain available.
 
 Fare details show the date checked, through-ticket information, and AirTrain
 access inclusion for NJ Transit airport tickets. The checked date is not labeled
@@ -97,7 +101,7 @@ For a local rebuild from saved official ZIPs:
 
 ```sh
 python3 supporting_files/extraction/extract_timetables.py --no-download
-python3 supporting_files/extraction/build_njt_fares.py --from-report supporting_files/staging/njt-fares-dated-2026-10-20.json
+python3 supporting_files/extraction/build_njt_fares.py
 python3 supporting_files/scripts/validate_refresh.py
 python3 supporting_files/scripts/update_refresh_labels.py
 node supporting_files/scripts/build_search_schedule.js
@@ -105,10 +109,10 @@ node supporting_files/scripts/build_search_schedule.js --check
 node supporting_files/tests/njt.test.js
 ```
 
-Omit `--from-report` to collect a fresh dated fare snapshot. The saved audit is
-local staging material and is not required by CI. Standard tests also cover
-calendar-only feeds, overnight times, bus exclusions, cross-operator station
-identities, fare applicability, partial-provider failure, stale prices, and the
+The fare build collects a fresh dated snapshot. To reuse a saved audit, pass
+`--from-report` with a report that includes the current required station pairs.
+Standard tests also cover calendar-only feeds, overnight times, bus exclusions,
+cross-operator station identities, fare applicability, partial-provider failure, stale prices, and the
 uniform transfer ceiling. Browser checks cover three languages, desktop/mobile
 layouts, tooltip placement, through fares, and a blocked fare script.
 

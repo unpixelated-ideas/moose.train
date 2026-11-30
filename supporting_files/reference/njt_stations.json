@@ -513,6 +513,7 @@
     "station_name": "Point Pleasant Beach"
   },
   "124": {
+    "fare_station_title": "Princeton Station",
     "source_name": "PRINCETON",
     "station_id": "NJT_124",
     "station_name": "Princeton"

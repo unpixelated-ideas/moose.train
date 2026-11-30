@@ -16,7 +16,8 @@ from njt import station_mappings
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "supporting_files/assets/njt_fares.json"
 CORE_PAIRS = [("NYP", "TRE"), ("NJT_123", "NJT_63"), ("NJT_142", "NJT_63"),
-              ("NJT_123", "NYP"), ("NJT_142", "NYP")]
+              ("NJT_123", "NYP"), ("NJT_142", "NYP"),
+              ("NYP", "NJT_124"), ("PJC", "NJT_124")]
 
 
 def compile_snapshot(report, required_pairs=CORE_PAIRS):
