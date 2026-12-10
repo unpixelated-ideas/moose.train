@@ -12,6 +12,12 @@
   <meta name="theme-color" content="#5b3fe6">
   <meta name="description" content="Compare Amtrak and regional rail in one search.">
   <link rel="canonical" href="https://unpixelated-ideas.github.io/moose.train/">
+  <link rel="alternate" hreflang="en" href="https://unpixelated-ideas.github.io/moose.train/">
+  <link rel="alternate" hreflang="ko" href="https://unpixelated-ideas.github.io/moose.train/?lang=ko">
+  <link rel="alternate" hreflang="es" href="https://unpixelated-ideas.github.io/moose.train/?lang=es">
+  <link rel="alternate" hreflang="ga" href="https://unpixelated-ideas.github.io/moose.train/?lang=ga">
+  <link rel="alternate" hreflang="jje" href="https://unpixelated-ideas.github.io/moose.train/?lang=jje">
+  <link rel="alternate" hreflang="x-default" href="https://unpixelated-ideas.github.io/moose.train/">
   <meta property="og:title" content="moose.train">
   <meta property="og:description" content="Compare Amtrak and regional rail in one search.">
   <meta property="og:type" content="website">
@@ -1659,6 +1665,10 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
+  <script src="supporting_files/assets/locales/languages.js"></script>
+  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/ga.js"></script>
 </head>
 <body>
   <main>
@@ -1682,7 +1692,7 @@
 
     <header>
       <div class="masthead">
-        <a class="brand-home" href="index.html" aria-label="moose.train home">
+        <a class="brand-home" href="index.html" aria-label="moose.train home" data-locale-link="index.html">
           <img class="brand-logo" src="supporting_files/assets/logov2.png" alt="" width="1024" height="1024">
         </a>
         <div class="brand-copy">
@@ -1743,12 +1753,12 @@
         <div class="station-picker">
           <label for="origin" data-i18n="origin">Origin</label>
           <input id="origin" placeholder="New York Penn" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="origin-options" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-          <div id="origin-options" class="station-options" role="listbox" aria-label="Origin" hidden></div>
+          <div id="origin-options" class="station-options" role="listbox" aria-label="Origin" data-i18n-aria-label="origin" hidden></div>
         </div>
         <div class="station-picker">
           <label for="destination" data-i18n="destination">Destination</label>
           <input id="destination" placeholder="Old Saybrook" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="destination-options" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-          <div id="destination-options" class="station-options" role="listbox" aria-label="Destination" hidden></div>
+          <div id="destination-options" class="station-options" role="listbox" aria-label="Destination" data-i18n-aria-label="destination" hidden></div>
         </div>
         <label>
           <span data-i18n="date">Date</span>
@@ -1837,6 +1847,16 @@
         <span data-i18n="updateLogDataRefresh">Last refreshed October 19, 2026</span>
       </p>
       <div class="update-log-releases">
+        <section class="update-log-release" aria-labelledby="update-log-v101-title">
+          <h3 id="update-log-v101-title" class="update-log-release-heading">
+            <span class="update-log-version">v1.0.1</span>
+            <span class="update-log-release-date" data-i18n="updateLogV101Date">December 10, 2026</span>
+          </h3>
+          <ul class="update-log-list">
+            <li data-i18n-html="updateLogV101Jeju">You can now use moose.train in Jeju and Irish.</li>
+          </ul>
+        </section>
+
         <section class="update-log-release" aria-labelledby="update-log-v1-title">
           <h3 id="update-log-v1-title" class="update-log-release-heading">
             <span class="update-log-version">v1</span>
@@ -2538,6 +2558,13 @@
     });
     const systemThemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
+    const amtrakFareSites = {
+      en: { name: "English", url: "https://amtrak.com" },
+      es: { name: "Español", url: "https://espanol.amtrak.com/" },
+      fr: { name: "Français", url: "https://francais.amtrak.com/" },
+      zh: { name: "中文", url: "https://zh.amtrak.com/" },
+    };
+
     const translations = {
       en: {
         tagline: "Compare Amtrak and regional rail in one search.",
@@ -2640,6 +2667,8 @@
         updateLogV098Date: "November 18, 2026",
         updateLogV099Date: "November 22, 2026",
         updateLogV1Date: "November 26, 2026",
+        updateLogV101Date: "December 10, 2026",
+        updateLogV101Jeju: "You can now use moose.train in Jeju and Irish.",
         updateLogV1BoardLabels: "Choose what the departure board shows: line and branch, railroad, or both.",
         updateLogV1StationNames: "Made stations with the same name easier to tell apart, such as Broadway on NJ Transit and Broadway on LIRR.",
         updateLogV1Coverage: "Search and the departure board now cover Amtrak and NJ Transit commuter rail throughout New York and New Jersey.",
@@ -2844,6 +2873,8 @@
         updateLogV098Date: "2026년 11월 18일",
         updateLogV099Date: "2026년 11월 22일",
         updateLogV1Date: "2026년 11월 26일",
+        updateLogV101Date: "2026년 12월 10일",
+        updateLogV101Jeju: "이제 moose.train을 제주어와 아일랜드어로도 이용할 수 있습니다.",
         updateLogV1BoardLabels: "출발 안내판에 노선·지선만 표시할지, 철도 운영사만 표시할지, 둘 다 표시할지 선택할 수 있습니다.",
         updateLogV1StationNames: "NJ Transit의 Broadway역과 LIRR의 Broadway역처럼 이름이 같은 역을 더 쉽게 구분할 수 있도록 했습니다.",
         updateLogV1Coverage: "이제 검색과 출발 안내판에서 뉴욕주와 뉴저지주 전역의 Amtrak 열차와 NJ Transit 통근 열차를 확인할 수 있습니다.",
@@ -3048,6 +3079,8 @@
         updateLogV098Date: "18 de noviembre de 2026",
         updateLogV099Date: "22 de noviembre de 2026",
         updateLogV1Date: "26 de noviembre de 2026",
+        updateLogV101Date: "10 de diciembre de 2026",
+        updateLogV101Jeju: "Ahora también puedes usar moose.train en el idioma de Jeju y en irlandés.",
         updateLogV1BoardLabels: "Elige qué muestra el panel de salidas: línea y ramal, compañía ferroviaria o ambos.",
         updateLogV1StationNames: "Ahora es más fácil distinguir estaciones con el mismo nombre, como Broadway de NJ Transit y Broadway de LIRR.",
         updateLogV1Coverage: "La búsqueda y el tablero de salidas ahora cubren Amtrak y los trenes de cercanías de NJ Transit en todo el estado de Nueva York y Nueva Jersey.",
@@ -3753,11 +3786,15 @@
           en: "🗽 New York City (major stations)",
           ko: "🗽 뉴욕 (주요 기차역)",
           es: "🗽 Nueva York (estaciones principales)",
+          jje: "🗽 뉴욕시 (큰 기차역)",
+          ga: "🗽 Cathair Nua-Eabhrac (príomhstáisiúin)",
         },
         descriptions: {
           en: "Penn Station or Grand Central",
           es: "Penn Station o Grand Central",
           ko: "뉴욕 펜역 또는 그랜드 센트럴역",
+          jje: "Penn Station이나 Grand Central",
+          ga: "Penn Station nó Grand Central",
         },
         aliases: [
           "*NY Penn OR Grand Central",
@@ -4646,11 +4683,11 @@
 
     // Keep URL policy separate from the existing presentation translations.
     function normalizeLanguage(language) {
-      return language === "es" || language === "ko" ? language : "en";
+      return MooseLocale.normalize(language);
     }
 
     function languageFromUrl() {
-      return normalizeLanguage(new URL(location.href).searchParams.get("lang"));
+      return MooseLocale.fromUrl();
     }
 
     function syncLanguageUrl(language) {
@@ -4668,8 +4705,9 @@
       syncLanguageUrl(currentLanguage);
       const boardLink = document.querySelector('[data-i18n="learnMoreDisplayBoard"]');
       if (boardLink) boardLink.href = "moose.train-departure-board.html?lang=" + currentLanguage;
-      els.language.value = currentLanguage;
-      document.documentElement.lang = currentLanguage;
+      MooseLocale.apply(currentLanguage, els.language);
+      updateLocaleMetadata();
+      document.querySelector(".brand-home").setAttribute("aria-label", ["jje", "ga"].includes(currentLanguage) ? t("aboutHome") : "moose.train home");
       document.querySelectorAll("[data-i18n]").forEach((element) => {
         element.textContent = t(element.dataset.i18n);
       });
@@ -4703,8 +4741,39 @@
       }
     }
 
+    function updateLocaleMetadata() {
+      const canonical = document.querySelector('link[rel="canonical"]');
+      const url = new URL(".", canonical.href);
+      const copy = { jje: MooseJeju.search, ga: MooseIrish.search }[currentLanguage];
+      if (copy) url.searchParams.set("lang", currentLanguage);
+      canonical.href = url.href;
+      const title = copy?.documentTitle ?? "moose.train";
+      const description = (copy ?? translations.en).tagline;
+      document.title = title;
+      for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
+        document.querySelector(selector).content = description;
+      }
+      document.querySelector('meta[property="og:url"]').content = url.href;
+      document.querySelector('meta[property="og:title"]').content = title;
+      document.querySelector('meta[name="twitter:title"]').content = title;
+    }
+
     function t(key, values = {}) {
-      let text = (translations[currentLanguage] && translations[currentLanguage][key]) || translations.en[key] || key;
+      if (currentLanguage === "jje" && key === "updateLogDataRefresh") {
+        return MooseJeju.refreshLabel(translations.ko.updateLogDataRefresh);
+      }
+      if (currentLanguage === "ga" && key === "updateLogDataRefresh") {
+        const date = MooseIrish.refreshDate(translations.ko.updateLogDataRefresh);
+        return date ? "Nuashonraithe an " + date : "Dáta nuashonraithe gan fáil";
+      }
+      const english = translations.en[key];
+      if (currentLanguage === "ga" && /^updateLog.*Date$/.test(key) && english) {
+        const date = new Date(english + " 00:00 UTC");
+        if (!Number.isNaN(date.valueOf())) {
+          return MooseIrish.formatDate(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate());
+        }
+      }
+      let text = (currentLanguage === "ga" && MooseIrish.search[key]) || (currentLanguage === "jje" && MooseJeju.search[key]) || (translations[currentLanguage] && translations[currentLanguage][key]) || translations.en[key] || key;
       Object.entries(values).forEach(([name, value]) => {
         text = text.replace(`{${name}}`, value);
       });
@@ -5442,7 +5511,7 @@
 
     function formatDisplayDate(isoDate) {
       const [year, month, day] = isoDate.split("-").map(Number);
-      return new Intl.DateTimeFormat(currentLanguage, {
+      return new Intl.DateTimeFormat(["jje", "ga"].includes(currentLanguage) ? localeForLanguage() : currentLanguage, {
         month: "long",
         day: "numeric",
         year: "numeric",
@@ -7208,17 +7277,31 @@
     }
 
     function renderAmtrakFareLink() {
-      if (currentLanguage === "ko") {
-        return `<details class="amtrak-fare-picker"><summary>Amtrak에서 운임 확인 ↗</summary>
-          <div class="amtrak-language-box"><p>현재 Amtrak 웹사이트는 한국어를 지원하지 않습니다.</p><p>이용할 언어를 선택하세요.</p>
-            <a href="https://amtrak.com" target="_blank" rel="noopener noreferrer">영어 (English) ↗</a>
-            <a href="https://espanol.amtrak.com/" target="_blank" rel="noopener noreferrer">스페인어 (Español) ↗</a>
-            <a href="https://francais.amtrak.com/" target="_blank" rel="noopener noreferrer">프랑스어 (Français) ↗</a>
-            <a href="https://zh.amtrak.com/" target="_blank" rel="noopener noreferrer">중국어 (中文) ↗</a>
+      const picker = {
+        ko: {
+          notice: "현재 Amtrak 웹사이트는 한국어를 지원하지 않습니다.",
+          prompt: "이용할 언어를 선택하세요.",
+          languages: { en: "영어", es: "스페인어", fr: "프랑스어", zh: "중국어" },
+        },
+        ga: MooseIrish.amtrakFarePicker,
+        jje: MooseJeju.amtrakFarePicker,
+      }[currentLanguage];
+
+      if (picker) {
+        const label = currentLanguage === "ko" ? "Amtrak에서 운임 확인" : t("amtrakFareLink");
+        const links = Object.entries(amtrakFareSites).map(([language, site]) =>
+          `<a href="${site.url}" hreflang="${language}" target="_blank" rel="noopener noreferrer">${escapeHtml(picker.languages[language])} (<span lang="${language}">${site.name}</span>) ↗</a>`
+        ).join("");
+        return `<details class="amtrak-fare-picker"><summary>${escapeHtml(label)} ↗</summary>
+          <div class="amtrak-language-box"><p>${escapeHtml(picker.notice)}</p><p>${escapeHtml(picker.prompt)}</p>
+            ${links}
           </div></details>`;
       }
+
       const spanish = currentLanguage === "es";
-      return `<a class="amtrak-fare-link" href="${spanish ? "https://espanol.amtrak.com/" : "https://amtrak.com"}" target="_blank" rel="noopener noreferrer">${spanish ? "Consultar tarifa en Amtrak" : "Check fare on Amtrak"} ↗</a>`;
+      const site = amtrakFareSites[spanish ? "es" : "en"];
+      const label = spanish ? "Consultar tarifa en Amtrak" : "Check fare on Amtrak";
+      return `<a class="amtrak-fare-link" href="${site.url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
     }
 
     function renderFareSummary(fare) {
@@ -7727,7 +7810,7 @@
     // Condense generic station suffixes only; retain names and boarding areas in accessible text.
     function compactStationName(name) {
       const short = String(name || "").replace(/\s+(?:Union Station|Terminal|Station)$/i, "");
-      if (currentLanguage === "ko" && koreanStationNames[name]) return koreanStationNames[name];
+      if ((currentLanguage === "ko" || currentLanguage === "jje") && koreanStationNames[name]) return koreanStationNames[name];
       return displayStationName(short);
     }
 
@@ -7780,7 +7863,7 @@
     function displayStationName(name) {
       const virtual = virtualStations.find((station) => station.name === name);
       if (virtual) return (virtual.displayNames && virtual.displayNames[currentLanguage]) || virtual.name;
-      if (currentLanguage !== "ko") return name;
+      if (currentLanguage !== "ko" && currentLanguage !== "jje") return name;
       const hangul = koreanStationNames[name];
       return hangul ? `${name} (${hangul})` : name;
     }
@@ -7853,8 +7936,8 @@
       if (/오후/.test(clean)) localizedPeriod = "PM";
       clean = clean
         .replace(/오전|오후/g, "")
-        .replace(/a\.\s*m\./i, "AM")
-        .replace(/p\.\s*m\./i, "PM")
+        .replace(/(?:a\.\s*m\.|r\.\s*n\.)/i, "AM")
+        .replace(/(?:p\.\s*m\.|i\.\s*n\.)/i, "PM")
         .trim()
         .toUpperCase();
       const match = clean.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)?$/);
@@ -7880,7 +7963,7 @@
       const minutes = normalized % 60;
       const hour12 = hours % 12 || 12;
       const period = localizedPeriod(hours >= 12 ? "PM" : "AM");
-      if (currentLanguage === "ko") return `${period} ${hour12}:${String(minutes).padStart(2, "0")}`;
+      if ((currentLanguage === "ko" || currentLanguage === "jje")) return `${period} ${hour12}:${String(minutes).padStart(2, "0")}`;
       return `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
     }
 
@@ -7891,7 +7974,7 @@
       if (timeFormat === "12") {
         const period = localizedPeriod(hours >= 12 ? "PM" : "AM");
         const hour12 = hours % 12 || 12;
-        if (currentLanguage === "ko") return `${period} ${hour12}:${String(minutes).padStart(2, "0")}`;
+        if ((currentLanguage === "ko" || currentLanguage === "jje")) return `${period} ${hour12}:${String(minutes).padStart(2, "0")}`;
         return `${hour12}:${String(minutes).padStart(2, "0")} ${period}`;
       }
       return formatTwentyFourHour(total);
@@ -7902,8 +7985,9 @@
     }
 
     function localizedPeriod(period) {
-      if (currentLanguage === "ko") return period === "AM" ? "오전" : "오후";
+      if ((currentLanguage === "ko" || currentLanguage === "jje")) return period === "AM" ? "오전" : "오후";
       if (currentLanguage === "es") return period === "AM" ? "a. m." : "p. m.";
+      if (currentLanguage === "ga") return period === "AM" ? "r.n." : "i.n.";
       return period;
     }
 
@@ -7917,12 +8001,13 @@
     function formatDuration(minutes) {
       const hours = Math.floor(minutes / 60);
       const mins = minutes % 60;
-      if (currentLanguage === "ko") {
+      if ((currentLanguage === "ko" || currentLanguage === "jje")) {
         return hours ? `${hours}시간 ${mins}분` : `${mins}분`;
       }
       if (currentLanguage === "es") {
         return hours ? `${hours} h ${mins} min` : `${mins} min`;
       }
+      if (currentLanguage === "ga") return hours ? `${hours} u. ${mins} nóim.` : `${mins} nóim.`;
       return hours ? `${hours}h ${mins}m` : `${mins}m`;
     }
 
@@ -8022,9 +8107,7 @@
     }
 
     function localeForLanguage() {
-      if (currentLanguage === "ko") return "ko-KR";
-      if (currentLanguage === "es") return "es-ES";
-      return "en-US";
+      return MooseLocale.format(currentLanguage);
     }
 
     function normalize(value) {

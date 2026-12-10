@@ -340,12 +340,16 @@
     }
       .display-board-footer{margin-top:24px;padding-top:16px;border-top:1px solid var(--border);font-size:14px}.display-board-footer a{color:inherit}
   </style>
+  <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
+  <script src="supporting_files/assets/locales/languages.js"></script>
+  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/ga.js"></script>
 </head>
 <body>
   <main>
     <header>
       <div class="masthead">
-        <a class="brand-home" href="index.html" aria-label="moose.train home">
+        <a class="brand-home" data-locale-link="index.html" href="index.html" aria-label="moose.train home">
           <img class="brand-logo" src="supporting_files/assets/logov2.png" alt="" width="1024" height="1024">
         </a>
         <div>
@@ -373,7 +377,7 @@
       </div>
     </header>
 
-    <a id="back-link" class="top-link" href="index.html">Back to trip search</a>
+    <a id="back-link" class="top-link" data-locale-link="index.html" href="index.html">Back to trip search</a>
 
     <section aria-labelledby="faq-title">
       <div class="section-heading">
@@ -384,7 +388,7 @@
         <div class="status">Loading FAQ...</div>
       </div>
     </section>
-    <footer class="display-board-footer"><a id="footer-display-board-link" href="moose.train-departure-board.html">Departure Board</a></footer>
+    <footer class="display-board-footer"><a id="footer-display-board-link" data-locale-link="moose.train-departure-board.html" href="moose.train-departure-board.html">Departure Board</a></footer>
   </main>
 
   <script>
@@ -415,9 +419,10 @@
       },
     };
 
+    const defaultTitle = document.title;
     let translations = {};
     let faqContent = {};
-    let currentLanguage = new URLSearchParams(location.search).get("lang") || "en";
+    let currentLanguage = MooseLocale.fromUrl();
     const THEME_STORAGE_KEY = "moose-theme";
     const systemThemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
@@ -458,11 +463,24 @@
         const source = await response.text();
         translations = extractObject(source, "translations");
         faqContent = extractObject(source, "faqContent");
+        const publishedDate = faqContent.ko.find((item) => item.id === "when-was-the-data-most-recently-refreshed")?.content;
+        const refreshDate = MooseJeju.refreshDate(publishedDate || "");
+        faqContent.jje = MooseJeju.faqContent.map((item) => refreshDate && item.id === "when-was-the-data-most-recently-refreshed"
+          ? { ...item, content: item.content.replace(/(<time data-schedule-refresh-date>)[^<]+/, (_, tag) => tag + refreshDate) }
+          : item);
+        const irishDate = MooseIrish.refreshDate(publishedDate || "");
+        faqContent.ga = MooseIrish.faqContent.map((item) => item.id === "when-was-the-data-most-recently-refreshed"
+          ? { ...item, content: item.content.replace("<time data-schedule-refresh-date></time>",
+            `<time data-schedule-refresh-date>${irishDate || "Dáta gan fáil"}</time>`) }
+          : item);
+        translations.jje = MooseJeju.search;
+        translations.ga = MooseIrish.search;
       } catch (_error) {
-        els.faqList.innerHTML = `<div class="status">Unable to load FAQ content.</div>`;
+        els.faqList.innerHTML = `<div class="status">${escapeHtml(({ jje: MooseJeju, ga: MooseIrish })[currentLanguage]?.pages.error ?? "Unable to load FAQ content.")}</div>`;
         return;
       }
       setLanguage(currentLanguage);
+      window.addEventListener("popstate", () => setLanguage(MooseLocale.fromUrl()));
     }
 
     function extractObject(source, name) {
@@ -501,8 +519,7 @@
 
     function setLanguage(language) {
       currentLanguage = translations[language] && faqContent[language] ? language : "en";
-      document.documentElement.lang = currentLanguage;
-      els.language.value = currentLanguage;
+      MooseLocale.apply(currentLanguage, els.language);
       els.appearanceLabel.textContent = pageText("appearanceLabel");
       els.appearance.setAttribute("aria-label", pageText("appearanceLabel"));
       els.appearance.querySelector('option[value="system"]').textContent = pageText("appearanceSystem");
@@ -512,10 +529,11 @@
       els.language.setAttribute("aria-label", text("languageLabel", "Language"));
       els.tagline.textContent = text("tagline", "M.O.O.S.E. - Metro-North Or Other Service\u00a0Evaluator");
       els.backLink.textContent = pageText("back");
-      document.getElementById("footer-display-board-link").textContent = ({en:"Departure Board",ko:"출발 안내판",es:"Panel de salidas"})[currentLanguage] || "Departure Board";
+      document.getElementById("footer-display-board-link").textContent = ({en:"Departure Board",ko:"출발 안내판",es:"Panel de salidas",ga:MooseIrish.search.learnMoreDisplayBoard})[currentLanguage] || MooseJeju.search.learnMoreDisplayBoard;
       els.backLink.href = `index.html?lang=${encodeURIComponent(currentLanguage)}`;
       els.faqTitle.textContent = text("faqTitle", "Frequently Asked Questions");
       els.faqIntro.textContent = text("faqIntro", "Quick answers about what moose.train does, where it works, and how it compares rail options.");
+      document.title = ["jje", "ga"].includes(currentLanguage) ? text("faqTitle") + " | moose.train" : defaultTitle;
       renderFaq();
     }
 
@@ -524,7 +542,8 @@
     }
 
     function pageText(key) {
-      return (fallbackTranslations[currentLanguage] && fallbackTranslations[currentLanguage][key]) || fallbackTranslations.en[key];
+      const copy = { jje: MooseJeju, ga: MooseIrish }[currentLanguage];
+      return (copy && (copy.pages[key] || copy.search[key])) || (fallbackTranslations[currentLanguage] && fallbackTranslations[currentLanguage][key]) || fallbackTranslations.en[key];
     }
 
     function faqLink(id) {
@@ -545,7 +564,7 @@
 
     function renderFaq() {
       const items = faqContent[currentLanguage] || faqContent.en || [];
-      const linkLabel = { en: "Direct link to this FAQ", ko: "이 질문의 직접 링크", es: "Enlace directo a esta pregunta" }[currentLanguage];
+      const linkLabel = { en: "Direct link to this FAQ", ko: "이 질문의 직접 링크", es: "Enlace directo a esta pregunta", jje: MooseJeju.pages.faqPermalink, ga: MooseIrish.pages.faqPermalink }[currentLanguage];
       els.faqList.innerHTML = items.map((item, index) => `
         <div class="faq-card" id="${escapeHtml(item.id)}">
           <details class="faq-item"${index < 2 ? " open" : ""}>

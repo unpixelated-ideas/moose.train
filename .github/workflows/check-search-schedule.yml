@@ -9,6 +9,9 @@ on:
       - 'moose_train_schedule.csv.gz'
       - 'supporting_files/scripts/build_search_schedule.js'
       - 'supporting_files/assets/schedule/**'
+      - 'supporting_files/assets/locales/**'
+      - 'supporting_files/tests/jeju.test.js'
+      - 'privacy.html'
       - 'supporting_files/tests/compact_schedule.test.js'
       - 'supporting_files/tests/lirr.test.js'
       - 'supporting_files/tests/mnr_expansion.test.js'
@@ -26,6 +29,9 @@ on:
       - 'moose_train_schedule.csv.gz'
       - 'supporting_files/scripts/build_search_schedule.js'
       - 'supporting_files/assets/schedule/**'
+      - 'supporting_files/assets/locales/**'
+      - 'supporting_files/tests/jeju.test.js'
+      - 'privacy.html'
       - 'supporting_files/tests/compact_schedule.test.js'
       - 'supporting_files/tests/lirr.test.js'
       - 'supporting_files/tests/mnr_expansion.test.js'
@@ -51,3 +57,4 @@ jobs:
       - run: node supporting_files/tests/service_date.test.js
       - run: node supporting_files/tests/njt.test.js
       - run: node supporting_files/tests/display_board_urls.test.js
+      - run: node supporting_files/tests/jeju.test.js

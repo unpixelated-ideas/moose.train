@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
     const page = await browser.newPage();
     const html = fs.readFileSync(path.join(__dirname, '../../index.html'), 'utf8').replace('    init();', '');
     await page.setContent(html);
+    await page.addScriptTag({ path: path.join(__dirname, "../assets/locales/languages.js") });
     await page.evaluate(() => {
       activeSearchState = { routes: [], queryTime: 1320, mode: 'leave', date: new Date(2026, 9, 6) };
       renderActiveSearchResults();

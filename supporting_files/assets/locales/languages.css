@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "Nanum Barun Gothic YetHangul";
+  src: url("NanumBarunGothic-YetHangul.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+A960-A97F, U+AC00-D7FF;
+}
+
+@font-face {
+  font-family: "YetHangul Jamo";
+  src: url("NanumBarunGothic-YetHangul.woff2") format("woff2");
+  font-display: swap;
+  unicode-range: U+1100-11FF, U+A960-A97F, U+D7B0-D7FF;
+}
+
+html[lang="jje"] {
+  font-family: "Nanum Barun Gothic YetHangul", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+}
+
+html[lang="jje"] body {
+  font-family: "Nanum Barun Gothic YetHangul", var(--system-font, Arial, sans-serif);
+}
+
+html[lang="jje"] :is(button, select, input, textarea, dialog, .topbar, .board-footer, #walking-time-display),
+[lang="jje"] :is(p, option),
+p[lang="jje"] {
+  font-family: "Nanum Barun Gothic YetHangul", var(--system-font, Arial, sans-serif);
+}
+
+.historical-hangul-input {
+  font-family: "YetHangul Jamo", var(--system-font, Arial, sans-serif);
+}
+
+.historical-hangul-notice {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-basis: 100%;
+  min-width: 0;
+  align-items: flex-start;
+  gap: .75rem;
+  padding: .65rem .75rem;
+  border: 1px solid currentColor;
+  border-radius: .65rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  text-align: start;
+}
+
+.historical-hangul-notice[hidden] { display: none; }
+.historical-hangul-notice > div { flex: 1; min-width: 0; }
+.historical-hangul-notice p { margin: 0; overflow-wrap: anywhere; }
+.historical-hangul-notice p + p { margin-top: .4rem; }
+.historical-hangul-notice p[lang="ko"] { font-family: var(--system-font, Arial, sans-serif); }
+.historical-hangul-notice button {
+  flex: none;
+  width: 2.25rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.topbar .historical-hangul-notice {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  right: .5rem;
+  width: min(28rem, calc(100vw - 1rem));
+  box-sizing: border-box;
+  color: #fff;
+  background: #16365d;
+}
+
+html[lang="jje"] .topbar { position: relative; }

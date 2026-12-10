@@ -315,12 +315,16 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
+  <script src="supporting_files/assets/locales/languages.js"></script>
+  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/ga.js"></script>
 </head>
 <body>
   <main>
     <header>
       <div class="masthead">
-        <a id="brand-link" class="brand-home" href="index.html" aria-label="moose.train home">
+        <a id="brand-link" class="brand-home" data-locale-link="index.html" href="index.html" aria-label="moose.train home">
           <img class="brand-logo" src="supporting_files/assets/logov2.png" alt="" width="1024" height="1024">
         </a>
         <div>
@@ -348,7 +352,7 @@
       </div>
     </header>
 
-    <a id="back-link" class="top-link" href="index.html">Back to trip search</a>
+    <a id="back-link" class="top-link" data-locale-link="index.html" href="index.html">Back to trip search</a>
 
     <article class="policy-card" aria-labelledby="privacy-title">
       <div class="section-heading">
@@ -362,9 +366,9 @@
     <footer aria-label="Footer">
       <span id="footer-note">moose.train</span>
       <span aria-hidden="true">·</span>
-      <a id="footer-home-link" href="index.html">Trip search</a>
+      <a id="footer-home-link" data-locale-link="index.html" href="index.html">Trip search</a>
       <span aria-hidden="true">·</span>
-      <a id="footer-display-board-link" href="moose.train-departure-board.html">Departure Board</a>
+      <a id="footer-display-board-link" data-locale-link="moose.train-departure-board.html" href="moose.train-departure-board.html">Departure Board</a>
     </footer>
   </main>
 
@@ -531,7 +535,9 @@
       },
     };
 
-    let currentLanguage = new URLSearchParams(location.search).get("lang") || "en";
+    privacyTranslations.jje = MooseJeju.privacy;
+    privacyTranslations.ga = MooseIrish.privacy;
+    let currentLanguage = MooseLocale.fromUrl();
 
     const els = {
       appearance: document.getElementById("appearance-select"),
@@ -559,14 +565,14 @@
         history.replaceState(null, "", `privacy.html?lang=${encodeURIComponent(currentLanguage)}`);
       });
       setLanguage(currentLanguage);
+      window.addEventListener("popstate", () => setLanguage(MooseLocale.fromUrl()));
     }
 
     function setLanguage(language) {
       currentLanguage = privacyTranslations[language] ? language : "en";
       const strings = privacyTranslations[currentLanguage];
-      document.documentElement.lang = currentLanguage;
+      MooseLocale.apply(currentLanguage, els.language);
       document.title = strings.documentTitle;
-      els.language.value = currentLanguage;
       els.appearanceLabel.textContent = strings.appearanceLabel;
       els.appearance.setAttribute("aria-label", strings.appearanceLabel);
       els.appearance.querySelector('option[value="system"]').textContent = strings.appearanceSystem;
@@ -578,7 +584,7 @@
       els.backLink.textContent = strings.back;
       els.footer.setAttribute("aria-label", strings.footerLabel);
       els.footerHomeLink.textContent = strings.footerHome;
-      document.getElementById("footer-display-board-link").textContent = ({en:"Departure Board",ko:"출발 안내판",es:"Panel de salidas"})[currentLanguage] || "Departure Board";
+      document.getElementById("footer-display-board-link").textContent = ({en:"Departure Board",ko:"출발 안내판",es:"Panel de salidas",ga:MooseIrish.search.learnMoreDisplayBoard})[currentLanguage] || MooseJeju.search.learnMoreDisplayBoard;
       els.privacyTitle.textContent = strings.privacyTitle;
       els.privacySummary.textContent = strings.privacySummary;
       els.lastUpdated.textContent = strings.lastUpdated;

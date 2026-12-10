@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Historical Hangul rendering check</title>
+<link rel="stylesheet" href="../assets/locales/languages.css">
+<style>
+  :root { color-scheme: light dark; --system-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif; }
+  body { font-family: var(--system-font); margin: 1rem; }
+  main section p { font-family: inherit; }
+  .nanum { font-family: "Nanum Barun Gothic YetHangul", var(--system-font); }
+  label, code { display: block; margin: .5rem 0; }
+  input, button { font: inherit; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+</style>
+<h1>Historical Hangul rendering check</h1>
+<label>Theme <select id="theme"><option value="light dark">System</option><option>light</option><option>dark</option></select></label>
+<main></main>
+<pre id="status" aria-live="polite"></pre>
+<script>
+  const samples = ["ᄒᆞᆫ저 옵서예", "ᄀᆞᇀ은 글자", "ᄋᆢᄃᆞᆲ", "어서 오세요"];
+  const syllables = ["ᄒᆞᆫ", "ᄀᆞᇀ", "ᄋᆢ", "ᄃᆞᆲ"];
+  const main = document.querySelector("main");
+  for (const [className, title] of [["system", "System"], ["nanum", "NAVER YetHangul"]]) {
+    const section = document.createElement("section");
+    section.className = className;
+    section.innerHTML = `<h2>${title}</h2>`;
+    samples.forEach((sample, index) => {
+      const lang = index === samples.length - 1 ? "ko" : "jje";
+      const codes = Array.from(sample, (char) => "U+" + char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0"));
+      section.innerHTML += `<p lang="${lang}" style="font-size:14px;font-weight:400;line-height:1.5">${sample}</p>
+        <p lang="${lang}" style="font-size:32px;font-weight:700;line-height:1.4">${sample}</p>
+        <input lang="${lang}" aria-label="Sample" value="${sample}"> <button lang="${lang}">${sample}</button>
+        <code>${codes.join(" ")}</code>`;
+    });
+    main.append(section);
+  }
+  document.querySelector("#theme").onchange = (event) => {
+    document.documentElement.style.colorScheme = event.target.value;
+  };
+  const font = '48px "Nanum Barun Gothic YetHangul"';
+  document.fonts.load(font, syllables.join("")).then((faces) => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    ctx.font = font;
+    const width = (value) => ctx.measureText(value).width;
+    const oneBlock = width("한");
+    const result = syllables.map((sample) => {
+      const shaped = width(sample);
+      const separate = Array.from(sample).reduce((sum, char) => sum + width(char), 0);
+      return { sample, shaped, separate, oneBlock, pass: shaped === oneBlock && shaped < separate };
+    });
+    document.querySelector("#status").textContent = JSON.stringify({ loaded: faces.some((face) => face.status === "loaded"), result });
+  }).catch((error) => { document.querySelector("#status").textContent = error.message; });
+</script>

@@ -251,12 +251,16 @@
       }
     }
   </style>
+  <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
+  <script src="supporting_files/assets/locales/languages.js"></script>
+  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/ga.js"></script>
 </head>
 <body>
   <main>
     <header>
       <div class="masthead">
-        <a class="brand-home" href="index.html" aria-label="moose.train home">
+        <a class="brand-home" data-locale-link="index.html" href="index.html" aria-label="moose.train home">
           <img class="brand-logo" src="supporting_files/assets/logov2.png" alt="" width="1024" height="1024">
         </a>
       </div>
@@ -281,7 +285,7 @@
     </header>
 
     <article hidden>
-      <a id="back-link" class="top-link" href="index.html" data-i18n="aboutBack"></a>
+      <a id="back-link" class="top-link" data-locale-link="index.html" href="index.html" data-i18n="aboutBack"></a>
       <h1 data-i18n="aboutTitle"></h1>
       <section>
         <h2 data-i18n="aboutProblem"></h2>
@@ -324,8 +328,7 @@
       loadError: document.getElementById("load-error"),
     };
     let translations = {};
-    const requestedLanguage = new URLSearchParams(location.search).get("lang");
-    const initialLanguage = ["en", "es", "ko"].includes(requestedLanguage) ? requestedLanguage : "en";
+    const initialLanguage = MooseLocale.fromUrl();
     document.documentElement.lang = initialLanguage;
 
     init();
@@ -343,12 +346,15 @@
           en: "Unable to load the About page.",
           es: "No se pudo cargar la página de información.",
           ko: "소개 페이지를 불러올 수 없습니다.",
+          jje: MooseJeju.pages.aboutError,
+          ga: MooseIrish.pages.aboutError,
         };
         els.loadError.textContent = messages[initialLanguage];
         els.loadError.hidden = false;
         return;
       }
       setLanguage(initialLanguage);
+      window.addEventListener("popstate", () => setLanguage(MooseLocale.fromUrl()));
       els.language.addEventListener("change", () => {
         const url = new URL(location.href);
         url.searchParams.set("lang", els.language.value);
@@ -393,10 +399,9 @@
     }
 
     function setLanguage(language) {
-      const copy = translations[language];
-      document.documentElement.lang = language;
+      const copy = { jje: MooseJeju.search, ga: MooseIrish.search }[language] || translations[language];
+      MooseLocale.apply(language, els.language);
       document.title = copy.aboutTitle;
-      els.language.value = language;
       for (const element of document.querySelectorAll("[data-i18n]")) {
         element.textContent = copy[element.dataset.i18n];
       }
