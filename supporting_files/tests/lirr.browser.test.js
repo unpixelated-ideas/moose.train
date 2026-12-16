@@ -13,7 +13,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8765';
     assert.equal(await matches.count(),1);
     await matches.first().click();
     const results = await page.evaluate(() => {
-      const day = dateFromIso('2026-10-19');
+      const day = dateFromIso('2026-12-14');
       if (!requiresUnsupportedMultiTransfer({id:'STM'},{id:'LIRR_73'},day)) throw new Error('Missing two-transfer explanation for Greenport');
       const pairs=[['GCT','LIRR_179'],['LIRR_102','LIRR_141'],['STM','LIRR_179'],['LIRR_179','STM'],['LIRR_179','NHV']];
       return pairs.map(([from,to])=>{

@@ -73,3 +73,10 @@ context.index=new Map();
 assert.equal(context.emptyStateForSearch({id:'GCT'},{id:'MYS'},date,1400,'depart').key,'noResults');
 new vm.Script(html.match(/<script>([\s\S]*?)<\/script>/)[1]);
 console.log('Transfer timing, service dates, limits, and messaging passed.');
+
+// The combined CSV uses bare pickup/drop-off fields and prefixed trip identifiers.
+const readMetadata = vm.runInNewContext('(' + source('gtfsMetadataValue') + ')');
+for (const key of ['pickup_type','drop_off_type']) {
+  assert.strictEqual(readMetadata('GTFS; ' + key + '=1; gtfs_trip_id=9', key), '1');
+  assert.strictEqual(readMetadata('GTFS; gtfs_' + key + '=3', key), '3');
+}

@@ -1,4 +1,6 @@
 import csv
+from contextlib import redirect_stdout
+from io import StringIO
 import gzip
 import datetime as dt
 import importlib.util
@@ -83,7 +85,7 @@ class RefreshValidationTests(unittest.TestCase):
 
     def test_missing_product_rejected(self):
         self.metadata.pop()
-        with self.assertRaisesRegex(ValueError, "exactly six"):
+        with self.assertRaisesRegex(ValueError, "exactly thirteen"):
             self.check()
 
     def test_empty_feed_rejected(self):
@@ -99,4 +101,16 @@ class RefreshValidationTests(unittest.TestCase):
     def test_expired_regular_service_rejected(self):
         self.rows[0]["service_end_date"] = "2026-10-01"
         with self.assertRaisesRegex(ValueError, "No current or future"):
+            self.check()
+
+    def test_path_horizon_uses_explicit_dates(self):
+        path = next(row for row in self.rows if row["source_pdf"].startswith("path_"))
+        for end, warn in [("2026-10-25", False), ("2026-10-24", True), ("2026-10-17", True)]:
+            path["service_dates"] = "2026-10-15," + end
+            with redirect_stdout(StringIO()) as log:
+                self.check()
+            self.assertEqual("::warning" in log.getvalue(), warn)
+            self.assertIn(end, log.getvalue())
+        path["service_dates"] = "2026-10-16"
+        with self.assertRaisesRegex(ValueError, "No current or future service for: path"):
             self.check()

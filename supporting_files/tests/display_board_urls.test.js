@@ -3,7 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const html = fs.readFileSync(path.join(__dirname, '../../moose.train-departure-board.html'), 'utf8');
-const code = html.slice(html.indexOf('// Shareable board URLs'), html.indexOf('let stationSearchMatches=[];'));
+const code = html.slice(html.indexOf('function northSouthStation('),html.indexOf('function boardTravelDirection('))+html.slice(html.indexOf('function railroadSettings('),html.indexOf('function boardRailroadMatches('))+html.slice(html.indexOf('// Shareable board URLs'), html.indexOf('let stationSearchMatches=[];'));
 const duplicateStationRailroads = require('../reference/duplicate_station_railroads.json');
 const stations = [{id:'OSB',name:'Old Saybrook'},{id:'CL',name:'Clinton'},{id:'LIRR_11',name:'Broadway'},{id:'NJT_25',name:'Broadway'},
  {id:'WPT',name:'Westport'},{id:'WSP',name:'Westport'},

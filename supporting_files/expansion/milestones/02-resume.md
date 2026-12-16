@@ -1,0 +1,7 @@
+# Milestone 2 — Awaiting review
+
+Stop for explicit authorization. No push or deployment. If approved next, read EXPANSION_PLAN.md and reconcile git status with milestones/02.md, PERFORMANCE.md and DECISIONS.md. Milestone 3 is remaining Amtrak Pennsylvania and Delaware. Do not start other milestones. Preserve earlier uncommitted work, including locales/footer files and the previous milestone.
+
+Last verified version d4262bc8e268b7d6. Live tabs matched Salem train 1156. No known outstanding station mapping failures. MBTA is scheduled-only. See milestones/02.md for constraints. Changed both HTML applications, locales, schedule gzip/compact assets, source_gtfs/mbta/mbta.zip, source CSV and metadata, extraction/mbta.py and gtfs_importer.py, station qualifiers, scripts for refresh/packaging, CI workflows, .gitignore and tests. Keep the archive. Expanded feed files are ignored.
+
+From repo root use Python 3.12 and Node with Playwright and Chrome. Run python supporting_files/expansion/verify_mbta.py, python -m unittest discover -s supporting_files/extraction/tests, python supporting_files/scripts/validate_refresh.py and node supporting_files/scripts/build_search_schedule.js --check. Serve via python -m http.server 8765 --bind 127.0.0.1 and run node supporting_files/tests/mbta.browser.test.js. Dates refer to this winter feed. For refresh use the normal workflow in a staging copy. The two previews are local only.

@@ -317,8 +317,12 @@
   </style>
   <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
   <script src="supporting_files/assets/locales/languages.js"></script>
-  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/jje.js?v=08d58b7ef0fc693b"></script>
   <script src="supporting_files/assets/locales/ga.js"></script>
+  <script src="supporting_files/assets/locales/fr.js"></script>
+  <script src="supporting_files/assets/locales/zh.js?v=e82728cf9ec1a1ed"></script>
+  <link rel="stylesheet" href="supporting_files/assets/footer.css">
+  <script src="supporting_files/assets/footer.js"></script>
 </head>
 <body>
   <main>
@@ -363,13 +367,7 @@
       <div id="policy-sections"></div>
     </article>
 
-    <footer aria-label="Footer">
-      <span id="footer-note">moose.train</span>
-      <span aria-hidden="true">·</span>
-      <a id="footer-home-link" data-locale-link="index.html" href="index.html">Trip search</a>
-      <span aria-hidden="true">·</span>
-      <a id="footer-display-board-link" data-locale-link="moose.train-departure-board.html" href="moose.train-departure-board.html">Departure Board</a>
-    </footer>
+    <footer class="site-footer"></footer>
   </main>
 
   <script>
@@ -537,6 +535,8 @@
 
     privacyTranslations.jje = MooseJeju.privacy;
     privacyTranslations.ga = MooseIrish.privacy;
+    privacyTranslations.fr = MooseFrench.privacy;
+    privacyTranslations.zh = MooseChinese.privacy;
     let currentLanguage = MooseLocale.fromUrl();
 
     const els = {
@@ -547,12 +547,10 @@
       tagline: document.getElementById("tagline"),
       brandLink: document.getElementById("brand-link"),
       backLink: document.getElementById("back-link"),
-      footerHomeLink: document.getElementById("footer-home-link"),
       privacyTitle: document.getElementById("privacy-title"),
       privacySummary: document.getElementById("privacy-summary"),
       lastUpdated: document.getElementById("last-updated"),
       policySections: document.getElementById("policy-sections"),
-      footer: document.querySelector("footer"),
     };
 
     init();
@@ -572,6 +570,7 @@
       currentLanguage = privacyTranslations[language] ? language : "en";
       const strings = privacyTranslations[currentLanguage];
       MooseLocale.apply(currentLanguage, els.language);
+      renderSiteFooter(currentLanguage);
       document.title = strings.documentTitle;
       els.appearanceLabel.textContent = strings.appearanceLabel;
       els.appearance.setAttribute("aria-label", strings.appearanceLabel);
@@ -582,16 +581,12 @@
       els.language.setAttribute("aria-label", strings.languageLabel);
       els.tagline.textContent = strings.tagline;
       els.backLink.textContent = strings.back;
-      els.footer.setAttribute("aria-label", strings.footerLabel);
-      els.footerHomeLink.textContent = strings.footerHome;
-      document.getElementById("footer-display-board-link").textContent = ({en:"Departure Board",ko:"출발 안내판",es:"Panel de salidas",ga:MooseIrish.search.learnMoreDisplayBoard})[currentLanguage] || MooseJeju.search.learnMoreDisplayBoard;
       els.privacyTitle.textContent = strings.privacyTitle;
       els.privacySummary.textContent = strings.privacySummary;
       els.lastUpdated.textContent = strings.lastUpdated;
       const homeHref = `index.html?lang=${encodeURIComponent(currentLanguage)}`;
       els.brandLink.href = homeHref;
       els.backLink.href = homeHref;
-      els.footerHomeLink.href = homeHref;
       renderPolicy(strings.sections);
     }
 

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "supporting_files/extraction"))
 from njt import REQUIRED_SERVICES
 
-EXPECTED = {"mnr", "hartford", "sle", "amtrak", "lirr", "njt"}
+EXPECTED = {"mnr", "hartford", "sle", "amtrak", "lirr", "njt", "mbta", "septa", "path", "marc", "vre", "caltrain", "brightline"}
 
 
 def validate(root=ROOT, today=None):
@@ -19,12 +19,13 @@ def validate(root=ROOT, today=None):
     with (root / "supporting_files/extraction/gtfs_import_metadata.csv").open() as handle:
         metadata = list(csv.DictReader(handle))
     if {row["feed_id"] for row in metadata} != EXPECTED or len(metadata) != len(EXPECTED):
-        raise ValueError("Expected exactly six GTFS products")
+        raise ValueError("Expected exactly thirteen GTFS products")
     for row in metadata:
         if row["success"] != "true" or json.loads(row["errors"]):
             raise ValueError(f"Failed import: {row['feed_id']}")
         if not json.loads(row["record_counts"]).get("stop_times", 0):
             raise ValueError(f"Empty import: {row['feed_id']}")
+    path_end = dt.date.min
     coverage = {feed: False for feed in EXPECTED}
     mnr_services = {name: False for name in ["Hudson Line", "Harlem Line", "New Haven Line", "New Canaan Branch", "Danbury Branch", "Waterbury Branch"]}
     njt_services = dict.fromkeys(sorted(REQUIRED_SERVICES), False)
@@ -39,6 +40,9 @@ def validate(root=ROOT, today=None):
                 active = any(dt.date.fromisoformat(day) >= today for day in row["service_dates"].split(","))
             else:
                 active = dt.date.fromisoformat(row["service_end_date"]) >= today
+            if feed == "path":
+                last = max(row["service_dates"].split(",")) if row["service_dates"] else row["service_end_date"]
+                path_end = max(path_end, dt.date.fromisoformat(last))
             coverage[feed] |= active
             if feed == "mnr" and row.get("service_name") in mnr_services:
                 mnr_services[row["service_name"]] |= active
@@ -55,7 +59,12 @@ def validate(root=ROOT, today=None):
     missing_njt = [name for name, active in njt_services.items() if not active]
     if missing_njt:
         raise ValueError(f"No current or future NJ Transit service for: {', '.join(missing_njt)}")
-    print("All six products imported successfully with current or future service.")
+    remaining = (path_end - today).days
+    print(f"PATH schedule through {path_end} ({remaining} days remaining).")
+    if remaining <= 7:
+        print(f"::warning title=PATH schedule near expiry::PATH runs through {path_end}. "
+              "Check for a newer official feed before coverage expires.")
+    print("All thirteen products imported successfully with current or future service.")
 
 
 if __name__ == "__main__":

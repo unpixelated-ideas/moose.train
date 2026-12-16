@@ -48,7 +48,11 @@ p[lang="jje"] {
 .historical-hangul-notice[hidden] { display: none; }
 .historical-hangul-notice > div { flex: 1; min-width: 0; }
 .historical-hangul-notice p { margin: 0; overflow-wrap: anywhere; }
-.historical-hangul-notice p + p { margin-top: .4rem; }
+.historical-hangul-notice p + p {
+  margin-top: .5rem;
+  padding-top: .5rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
 .historical-hangul-notice p[lang="ko"] { font-family: var(--system-font, Arial, sans-serif); }
 .historical-hangul-notice button {
   flex: none;

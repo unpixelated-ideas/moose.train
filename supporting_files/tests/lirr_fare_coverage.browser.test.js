@@ -11,7 +11,7 @@ const base = process.env.TEST_URL || 'http://127.0.0.1:8765';
     await page.goto(base);
     await page.evaluate(()=>ensureScheduleLoaded());
     const results=await page.evaluate(()=>{
-      const date=dateFromIso('2026-10-19');
+      const date=dateFromIso('2026-12-14');
       return [['LIRR_132','LIRR_211'],['LIRR_91','LIRR_179'],['GCT','LIRR_359'],['LIRR_179','LIRR_199']].map(([from,to])=>{
         const routes=findRoutes(from,to,360,'leave',date);
         if (!routes.length) throw new Error('No test journey: '+from+' '+to);

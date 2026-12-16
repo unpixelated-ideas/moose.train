@@ -1,0 +1,7 @@
+stop_id,stop_code,stop_name,stop_desc,stop_lat,stop_lon,stop_timezone,wheelchair_boarding
+FBT,,Fort Lauderdale,Brightline Fort Lauderdale Station,26.123619,-80.145546,America/New_York,1
+WPT,,West Palm Beach,Brightline West Palm Beach Station,26.712015,-80.055359,America/New_York,1
+EKW,,Miami,Brightline MiamiCentral Station,25.779968,-80.195641,America/New_York,1
+RRN,,Boca Raton,Brightline Boca Raton Station,26.353828,-80.087494,America/New_York,1
+AVE,,Aventura,Brightline Aventura Station,25.95846,-80.14728,America/New_York,1
+MCO,,Orlando,Brightline Orlando Station at Orlando International Airport - Concourse C,28.411698,-81.307619,America/New_York,1

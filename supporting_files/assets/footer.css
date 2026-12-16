@@ -1,0 +1,25 @@
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 6px;
+  margin-top: 32px;
+  padding-top: 14px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  min-height: 42px;
+  color: var(--link);
+  text-decoration: none;
+  font-size: .88rem;
+  font-weight: 500;
+  border-radius: 8px;
+}
+.site-footer a[aria-current] { color: var(--ink); font-weight: 650; }
+.site-footer a:is(:hover, :focus-visible) { background: var(--color-hover, var(--color-surface-secondary)); }
+@media (prefers-reduced-motion: no-preference) {
+  .site-footer a { transition: background-color 140ms ease; }
+}

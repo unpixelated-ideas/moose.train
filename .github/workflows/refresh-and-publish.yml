@@ -46,6 +46,18 @@ jobs:
         run: |
           node supporting_files/scripts/build_search_schedule.js
           node supporting_files/scripts/build_search_schedule.js --check
+          python supporting_files/expansion/verify_mbta.py
+          python supporting_files/expansion/verify_septa.py
+          python supporting_files/expansion/verify_path.py
+          python supporting_files/expansion/verify_marc.py
+          python supporting_files/expansion/verify_vre.py
+          python supporting_files/expansion/verify_caltrain.py
+          python supporting_files/expansion/verify_brightline.py
+          python supporting_files/expansion/verify_pa_de.py
+          python supporting_files/expansion/verify_mid_atlantic.py
+          python supporting_files/expansion/verify_new_england.py
+          python supporting_files/expansion/verify_national.py
+          python supporting_files/expansion/verify_njt_phl.py
           node supporting_files/tests/compact_schedule.test.js
           node supporting_files/tests/lirr.test.js
           node supporting_files/tests/mnr_expansion.test.js

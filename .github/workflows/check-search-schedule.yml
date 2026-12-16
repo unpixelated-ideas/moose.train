@@ -8,7 +8,37 @@ on:
       - 'moose_train_schedule.csv'
       - 'moose_train_schedule.csv.gz'
       - 'supporting_files/scripts/build_search_schedule.js'
+      - 'supporting_files/scripts/pack_schedule.js'
       - 'supporting_files/assets/schedule/**'
+      - 'supporting_files/source_gtfs/mbta/mbta.zip'
+      - 'supporting_files/source_gtfs/septa/google_rail.zip'
+      - 'supporting_files/source_gtfs/path/PATH_GTFS.zip'
+      - 'supporting_files/source_gtfs/marc/marc.zip'
+      - 'supporting_files/source_gtfs/vre/vre.zip'
+      - 'supporting_files/source_gtfs/caltrain/caltrain.zip'
+      - 'supporting_files/source_gtfs/brightline/brightline.zip'
+      - 'supporting_files/expansion/verify_mbta.py'
+      - 'supporting_files/expansion/verify_septa.py'
+      - 'supporting_files/expansion/verify_path.py'
+      - 'supporting_files/expansion/verify_marc.py'
+      - 'supporting_files/expansion/verify_vre.py'
+      - 'supporting_files/expansion/verify_caltrain.py'
+      - 'supporting_files/expansion/verify_brightline.py'
+      - 'supporting_files/expansion/verify_pa_de.py'
+      - 'supporting_files/expansion/verify_mid_atlantic.py'
+      - 'supporting_files/expansion/verify_new_england.py'
+      - 'supporting_files/expansion/verify_national.py'
+      - 'supporting_files/reference/amtrak_national.json'
+      - 'supporting_files/expansion/verify_njt_phl.py'
+      - 'supporting_files/source_gtfs/amtrak_official/GTFS.zip'
+      - 'supporting_files/source_gtfs/njt/rail_data.zip'
+      - 'supporting_files/extraction/mbta.py'
+      - 'supporting_files/extraction/septa.py'
+      - 'supporting_files/extraction/path_rail.py'
+      - 'supporting_files/extraction/marc.py'
+      - 'supporting_files/extraction/vre.py'
+      - 'supporting_files/extraction/caltrain.py'
+      - 'supporting_files/extraction/brightline.py'
       - 'supporting_files/assets/locales/**'
       - 'supporting_files/tests/jeju.test.js'
       - 'privacy.html'
@@ -28,7 +58,37 @@ on:
       - 'moose_train_schedule.csv'
       - 'moose_train_schedule.csv.gz'
       - 'supporting_files/scripts/build_search_schedule.js'
+      - 'supporting_files/scripts/pack_schedule.js'
       - 'supporting_files/assets/schedule/**'
+      - 'supporting_files/source_gtfs/mbta/mbta.zip'
+      - 'supporting_files/source_gtfs/septa/google_rail.zip'
+      - 'supporting_files/source_gtfs/path/PATH_GTFS.zip'
+      - 'supporting_files/source_gtfs/marc/marc.zip'
+      - 'supporting_files/source_gtfs/vre/vre.zip'
+      - 'supporting_files/source_gtfs/caltrain/caltrain.zip'
+      - 'supporting_files/source_gtfs/brightline/brightline.zip'
+      - 'supporting_files/expansion/verify_mbta.py'
+      - 'supporting_files/expansion/verify_septa.py'
+      - 'supporting_files/expansion/verify_path.py'
+      - 'supporting_files/expansion/verify_marc.py'
+      - 'supporting_files/expansion/verify_vre.py'
+      - 'supporting_files/expansion/verify_caltrain.py'
+      - 'supporting_files/expansion/verify_brightline.py'
+      - 'supporting_files/expansion/verify_pa_de.py'
+      - 'supporting_files/expansion/verify_mid_atlantic.py'
+      - 'supporting_files/expansion/verify_new_england.py'
+      - 'supporting_files/expansion/verify_national.py'
+      - 'supporting_files/reference/amtrak_national.json'
+      - 'supporting_files/expansion/verify_njt_phl.py'
+      - 'supporting_files/source_gtfs/amtrak_official/GTFS.zip'
+      - 'supporting_files/source_gtfs/njt/rail_data.zip'
+      - 'supporting_files/extraction/mbta.py'
+      - 'supporting_files/extraction/septa.py'
+      - 'supporting_files/extraction/path_rail.py'
+      - 'supporting_files/extraction/marc.py'
+      - 'supporting_files/extraction/vre.py'
+      - 'supporting_files/extraction/caltrain.py'
+      - 'supporting_files/extraction/brightline.py'
       - 'supporting_files/assets/locales/**'
       - 'supporting_files/tests/jeju.test.js'
       - 'privacy.html'
@@ -51,6 +111,18 @@ jobs:
         with:
           node-version: '22'
       - run: node supporting_files/scripts/build_search_schedule.js --check
+      - run: python3 supporting_files/expansion/verify_mbta.py
+      - run: python3 supporting_files/expansion/verify_septa.py
+      - run: python3 supporting_files/expansion/verify_path.py
+      - run: python3 supporting_files/expansion/verify_marc.py
+      - run: python3 supporting_files/expansion/verify_vre.py
+      - run: python3 supporting_files/expansion/verify_caltrain.py
+      - run: python3 supporting_files/expansion/verify_brightline.py
+      - run: python3 supporting_files/expansion/verify_pa_de.py
+      - run: python3 supporting_files/expansion/verify_mid_atlantic.py
+      - run: python3 supporting_files/expansion/verify_new_england.py
+      - run: python3 supporting_files/expansion/verify_national.py
+      - run: python3 supporting_files/expansion/verify_njt_phl.py
       - run: node supporting_files/tests/compact_schedule.test.js
       - run: node supporting_files/tests/lirr.test.js
       - run: node supporting_files/tests/mnr_expansion.test.js

@@ -1,4 +1,9 @@
 {
+  "1": {
+    "source_name": "30TH ST. PHL.",
+    "station_id": "PHL",
+    "station_name": "Philadelphia 30th Street"
+  },
   "100": {
     "fare_station_code": "457",
     "fare_station_title": "Nanuet Station",

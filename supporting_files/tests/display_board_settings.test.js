@@ -1,10 +1,10 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../../moose.train-departure-board.html'),'utf8');
-const code=html.slice(html.indexOf("document.getElementById('board-settings-button').addEventListener"),html.indexOf("document.getElementById('halloween-toggle').addEventListener"));
+const code=html.slice(html.indexOf('function railroadSettings('),html.indexOf('function boardRailroadMatches('))+html.slice(html.indexOf("document.getElementById('board-settings-button').addEventListener"),html.indexOf("document.getElementById('halloween-toggle').addEventListener"));
 const elements=new Map();
 function element(id){if(!elements.has(id))elements.set(id,{value:'',handlers:{},addEventListener(type,fn){this.handlers[type]=fn;},showModal(){this.open=true;},close(){this.open=false;},focus(){}});return elements.get(id);}
 const preferences={visibleTrains:7,direction:'both',grandCentralRailroad:'both',trainLabel:'railroad',walkingTime:'',showEnglishNames:true};let saves=0,applies=0,count;
-vm.runInNewContext(code,{document:{getElementById:element},preferences,Number,JSON,localStorage:{setItem(){saves++;}},updateBoardSettingsLabels:n=>count=n,applyPreferences:()=>applies++,normalizeWalkingTime:v=>v==='bad'?null:v.replace('-','–'),boardSettingsText:()=>({error:'Invalid'})});
+vm.runInNewContext(code,{selectedStation:{id:'GCT'},document:{getElementById:element},preferences,Number,JSON,localStorage:{setItem(){saves++;}},updateBoardSettingsLabels:n=>count=n,applyPreferences:()=>applies++,normalizeWalkingTime:v=>v==='bad'?null:v.replace('-','–'),boardSettingsText:()=>({error:'Invalid'})});
 element('board-settings-button').handlers.click();
 element('board-size').value='11';element('board-size').handlers.input({target:element('board-size')});element('board-direction').value='west';element('board-train-label').value='line';element('board-walking-time').value='5-10';
 assert.equal(count,5);assert.deepEqual(preferences,{visibleTrains:7,direction:'both',grandCentralRailroad:'both',trainLabel:'railroad',walkingTime:'',showEnglishNames:true});assert.equal(saves,0);

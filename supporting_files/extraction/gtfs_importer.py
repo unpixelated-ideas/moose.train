@@ -6,6 +6,7 @@ import datetime as dt
 import json
 import re
 import shutil
+import subprocess
 import tempfile
 import urllib.request
 import zipfile
@@ -139,7 +140,132 @@ AMTRAK_NY_NJ_EXPANSION_STATIONS = {
     "WSP": "Westport",
 }
 
+AMTRAK_MA_RI_STATIONS = {
+    "BOS": "Boston South Station",
+    "BBY": "Boston Back Bay",
+    "BON": "Boston North Station",
+    "RTE": "Route 128",
+    "FRA": "Framingham",
+    "WOR": "Worcester Union Station",
+    "PIT": "Pittsfield",
+    "HLK": "Holyoke",
+    "NHT": "Northampton",
+    "GFD": "Greenfield",
+    "WOB": "Woburn",
+    "HHL": "Haverhill",
+    "PVD": "Providence",
+    "KIN": "Kingston"
+}
+
+# ORB is a seasonal Downeaster stop. Emit only when present in rail stop_times.
+AMTRAK_NORTHERN_NEW_ENGLAND = {
+    "BLF": "Bellows Falls",
+    "BRA": "Brattleboro",
+    "BRK": "Brunswick, ME",
+    "BTN": "Burlington, VT",
+    "CLA": "Claremont",
+    "CNV": "Castleton",
+    "DHM": "Durham, NH",
+    "DOV": "Dover, NH",
+    "ESX": "Essex Junction",
+    "EXR": "Exeter",
+    "FRE": "Freeport, ME",
+    "MBY": "Middlebury",
+    "MPR": "Montpelier-Berlin",
+    "ORB": "Old Orchard Beach",
+    "POR": "Portland, ME",
+    "RPH": "Randolph",
+    "RUD": "Rutland",
+    "SAB": "St. Albans, VT",
+    "SAO": "Saco",
+    "VRN": "Ferrisburgh-Vergennes",
+    "WAB": "Waterbury-Stowe",
+    "WEM": "Wells",
+    "WNM": "Windsor-Mt. Ascutney",
+    "WRJ": "White River Junction"
+}
+
+
+AMTRAK_MID_ATLANTIC_STATIONS = {
+    "ABE": "Aberdeen",
+    "ALD": "Alderson",
+    "ALX": "Alexandria",
+    "ASD": "Ashland, VA",
+    "BAL": "Baltimore Penn Station",
+    "BCV": "Burke Centre",
+    "BWI": "BWI Thurgood Marshall Airport",
+    "CHW": "Charleston",
+    "CLF": "Clifton Forge",
+    "CLP": "Culpeper",
+    "CUM": "Cumberland",
+    "CVS": "Charlottesville",
+    "DAN": "Danville",
+    "FBG": "Fredericksburg",
+    "HFY": "Harpers Ferry",
+    "HIN": "Hinton",
+    "HUN": "Huntington, WV",
+    "LOR": "Lorton Auto Train",
+    "LYH": "Lynchburg",
+    "MNG": "Montgomery",
+    "MRB": "Martinsburg",
+    "MSS": "Manassas",
+    "NCR": "New Carrollton",
+    "NFK": "Norfolk, VA",
+    "NPN": "Newport News",
+    "PRC": "Prince",
+    "PTB": "Petersburg",
+    "QAN": "Quantico",
+    "RKV": "Rockville",
+    "RNK": "Roanoke",
+    "RVM": "Richmond Main Street",
+    "RVR": "Richmond Staples Mill Road",
+    "STA": "Staunton",
+    "THN": "Thurmond",
+    "WBG": "Williamsburg",
+    "WDB": "Woodbridge, VA",
+    "WSS": "White Sulphur Springs",
+    "WAS": "Washington Union Station"
+}
+
+AMTRAK_PA_DE_STATIONS = {
+    "ALT": "Altoona",
+    "ARD": "Ardmore",
+    "COT": "Coatesville",
+    "COV": "Connellsville",
+    "CWH": "Cornwells Heights",
+    "DOW": "Downingtown",
+    "ELT": "Elizabethtown",
+    "ERI": "Erie",
+    "EXT": "Exton",
+    "GNB": "Greensburg",
+    "HAR": "Harrisburg",
+    "HGD": "Huntingdon",
+    "JST": "Johnstown",
+    "LAB": "Latrobe",
+    "LEW": "Lewistown",
+    "LNC": "Lancaster",
+    "MID": "Middletown, PA",
+    "MJY": "Mount Joy",
+    "NRK": "Newark, DE",
+    "PAO": "Paoli",
+    "PAR": "Parkesburg",
+    "PGH": "Pittsburgh",
+    "PHL": "Philadelphia 30th Street",
+    "PHN": "North Philadelphia",
+    "TYR": "Tyrone",
+    "WIL": "Wilmington"
+}
+
+# Canonical public names and local time zones for the national extension.
+AMTRAK_NATIONAL = json.loads(
+    (Path(__file__).resolve().parents[1] / "reference/amtrak_national.json").read_text(encoding="utf-8")
+)
 AMTRAK_SCOPE_STOP_IDS = {
+    *AMTRAK_NATIONAL,
+    *AMTRAK_NORTHERN_NEW_ENGLAND,
+    *AMTRAK_MID_ATLANTIC_STATIONS,
+    *AMTRAK_PA_DE_STATIONS,
+    *AMTRAK_MA_RI_STATIONS,
     *AMTRAK_NY_NJ_EXPANSION_STATIONS,
     "NWK", "EWR", "MET", "PJC", "TRE",
     "YNY", "CRT", "POU",
@@ -254,8 +380,26 @@ class GtfsImportResult:
 
 def default_feed_configs() -> list[GtfsFeedConfig]:
     from njt import njt_feed_config
+    import septa
+    import path_rail
+    import marc
+    import vre
+    import caltrain
+    import brightline
+    from mbta import validate_mbta
     return [
         njt_feed_config(),
+        path_rail.config(),
+        marc.config(),
+        vre.config(),
+        caltrain.config(),
+        brightline.config(),
+        GtfsFeedConfig("septa", "SEPTA", septa.URL, zip_filename="google_rail.zip",
+                       route_filter=RouteFilter(include_route_types={"2"}),
+                       train_number_fields=("block_id",), validate_output=septa.validate),
+        GtfsFeedConfig("mbta", "MBTA", "https://cdn.mbta.com/MBTA_GTFS.zip",
+                       route_filter=RouteFilter(include_route_types={"2"}),
+                       validate_output=validate_mbta),
         GtfsFeedConfig(
             feed_id="lirr",
             operator_name="LIRR",
@@ -325,6 +469,8 @@ def default_feed_configs() -> list[GtfsFeedConfig]:
             route_filter=RouteFilter(include_agency_ids={"1230"}),
             default_service_name="Shore Line East",
             default_route_name="Shore Line East",
+            # Both New Haven stops can arrive with the same public name.
+            stop_id_station_names={"NHV": "New Haven Union Station", "STS": "New Haven State Street"},
             stop_name_aliases={
                 "Bridgeport Amtrak Station": "Bridgeport",
                 "New Haven, CT - Union Station": "New Haven Union Station",
@@ -341,11 +487,24 @@ def default_feed_configs() -> list[GtfsFeedConfig]:
             zip_filename="GTFS.zip",
             route_filter=RouteFilter(include_agency_ids={"51"}, include_route_types={"2"}),
             in_scope_stop_ids=AMTRAK_SCOPE_STOP_IDS,
+            exclude_stop_ids={"CBN"},
             min_in_scope_stops=2,
             emit_only_in_scope_stops=True,
             stop_name_aliases=AMTRAK_STOP_ALIASES,
             station_id_map={
                 **MNR_EXPANSION_STATION_IDS,
+                **{name: "AMT_" + ("LAK" if code == "LKL" else code)
+                   for code, (name, _) in AMTRAK_NATIONAL.items()},
+                # BRA and POR already represent Branford and Port Chester.
+                **{name: ("AMT_" + code if code in {"BRA", "POR"} else code)
+                   for code, name in AMTRAK_NORTHERN_NEW_ENGLAND.items()},
+                # DAN is Danbury on Metro-North.
+                **{name: ("AMT_DAN" if code == "DAN" else code)
+                   for code, name in AMTRAK_MID_ATLANTIC_STATIONS.items()},
+                # HAR is already Harrison on Metro-North.
+                **{name: ("AMT_HAR" if code == "HAR" else code)
+                   for code, name in AMTRAK_PA_DE_STATIONS.items()},
+                **{name: code for code, name in AMTRAK_MA_RI_STATIONS.items()},
                 **{name: code for code, name in AMTRAK_NY_NJ_EXPANSION_STATIONS.items()},
                 "New Brunswick": "NJT_103",
                 "Newark Penn": "NWK",
@@ -356,6 +515,11 @@ def default_feed_configs() -> list[GtfsFeedConfig]:
             },
             stop_id_station_names={
                 **AMTRAK_NY_NJ_EXPANSION_STATIONS,
+                **AMTRAK_MA_RI_STATIONS,
+                **AMTRAK_PA_DE_STATIONS,
+                **AMTRAK_MID_ATLANTIC_STATIONS,
+                **AMTRAK_NORTHERN_NEW_ENGLAND,
+                **{code: item[0] for code, item in AMTRAK_NATIONAL.items()},
                 "NWK": "Newark Penn", "EWR": "Newark Airport Rail Station", "MET": "Metropark",
                 "PJC": "Princeton Junction", "TRE": "Trenton",
                 "YNY": "Yonkers",
@@ -435,13 +599,39 @@ def import_feed(root: Path, config: GtfsFeedConfig, station_id_for: Callable[[st
     errors: list[str] = []
     try:
         if download or not zip_path.exists():
-            download_zip(config.url, zip_path)
+            if config.feed_id == "septa":
+                from septa import download_rail
+                download_rail(zip_path)
+            else:
+                download_zip(config.url, zip_path, system_https=config.feed_id in {"path", "marc"})
         validate_zip(zip_path)
         with tempfile.TemporaryDirectory(prefix=f"{config.feed_id}_gtfs_") as tmp:
             tmp_feed = Path(tmp) / "feed"
             unzip_feed(zip_path, tmp_feed)
             validate_required_files(tmp_feed)
-            tables = read_gtfs_tables(tmp_feed, warnings)
+            if config.feed_id == "mbta":
+                from dataclasses import replace
+                from mbta import rail_tables
+                tables, names = rail_tables(tmp_feed)
+                config = replace(config, station_id_map=names)
+            else:
+                tables = read_gtfs_tables(tmp_feed, warnings)
+                if config.feed_id == "brightline":
+                    from brightline import prepare
+                    prepare(tables)
+                if config.feed_id == "caltrain":
+                    from caltrain import prepare
+                    prepare(tables)
+                if config.feed_id == "vre":
+                    from vre import prepare
+                    prepare(tables)
+                if config.feed_id == "marc":
+                    from marc import prepare
+                    prepare(tables)
+                if config.feed_id == "septa":
+                    from dataclasses import replace
+                    from septa import prepare
+                    config = replace(config, station_id_map=prepare(tables))
             normalized, rows, source_name = normalize_feed(config, zip_path, tables, imported_at, station_id_for, warnings)
             if config.validate_output:
                 config.validate_output(normalized, rows)
@@ -466,12 +656,23 @@ def import_feed(root: Path, config: GtfsFeedConfig, station_id_for: Callable[[st
     return GtfsImportResult(config.feed_id, source_name, rows, normalized, metadata, warnings, errors)
 
 
-def download_zip(url: str, path: Path) -> None:
+def download_zip(url: str, path: Path, *, system_https: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         tmp_path = Path(tmp.name)
     try:
-        urllib.request.urlretrieve(url, tmp_path)
+        # PATH rejects urllib's default client. MARC needs the system trust store
+        # on macOS. Keep certificate checks enabled and redirects HTTPS-only.
+        if system_https and shutil.which("curl"):
+            subprocess.run([
+                "curl", "--disable", "--fail", "--silent", "--show-error",
+                "--location", "--proto", "=https", "--proto-redir", "=https",
+                "--user-agent", "Mozilla/5.0 (compatible; moose.train/1.0)",
+                "--connect-timeout", "15", "--max-time", "60", "--retry", "2",
+                "--output", str(tmp_path), url,
+            ], check=True, timeout=200)
+        else:
+            urllib.request.urlretrieve(url, tmp_path)
         validate_zip(tmp_path)
         tmp_path.replace(path)
     finally:
@@ -516,6 +717,90 @@ def read_gtfs_tables(feed_dir: Path, warnings: list[str]) -> dict[str, list[dict
             raise FileNotFoundError(f"Missing required GTFS file: {filename}")
         tables[filename] = read_csv(path)
     return tables
+
+
+def pacific_calls(tables, trips, stop_times):
+    """Repair the documented VAN/VAC timezone mix-up only when its signature is present.
+
+    In the December 2026 archive Vancouver WA was assigned the BC zone,
+    pushing the remainder of the trip into the following day. The November
+    Cascades timetable gives BC wall times one hour ahead of WA in winter.
+    """
+    def minutes(clock):
+        h, m, _ = map(int, clock.split(":"))
+        return 60 * h + m
+
+    def shift(row, amount):
+        item = row.copy()
+        for key in ("arrival_time", "departure_time"):
+            h, m = divmod(minutes(row[key]) + amount, 60)
+            item[key] = f"{h}:{m:02}:00"
+        return item
+
+    zones = {r["stop_id"]: r.get("stop_timezone") for r in tables["stops.txt"]}
+    numbers = {r["trip_id"]: r.get("trip_short_name") for r in trips}
+    affected = {r["trip_id"] for r in stop_times if r["stop_id"] in {"VAC", "VAN"}}
+    groups = {k: [] for k in affected}
+    result = []
+    for row in stop_times:
+        groups.get(row["trip_id"], result).append(row)
+    for key in sorted(groups):
+        previous = None
+        correction = 0
+        for raw in sorted(groups[key], key=lambda r: int(r["stop_sequence"])):
+            code = raw["stop_id"]
+            if code == "VAN" and previous and previous["stop_id"] in {"KEL", "PDX"}:
+                gap = minutes(raw["arrival_time"]) - minutes(previous["departure_time"])
+                if zones.get(code) == "America/Vancouver" and 1320 < gap < 1440:
+                    correction = -1440
+                    raw = shift(raw, 60)
+                elif gap > 720:
+                    raise ValueError("Unexpected day rollover at Vancouver WA")
+            row = shift(raw, correction) if correction else raw
+            if code == "VAC":
+                # Match only known one-hour errors. Both seasonal patterns
+                # should be identical on the Eastern agency clock.
+                expected = {"516": 930, "517": 625, "518": 1500, "519": 1195}.get(numbers[key])
+                delta = expected - minutes(row["departure_time"]) if expected else 0
+                if (delta, zones.get(code)) in {(-60, "America/Los_Angeles"), (60, "America/Vancouver")}:
+                    row = shift(row, delta)
+            result.append(row)
+            previous = row
+    return result
+
+
+def maple_leaf_calls(tables, trips, stop_times):
+    """Join VIA's Ontario calls only on matching through trains and service dates."""
+    routes = {r["route_id"] for r in tables["routes.txt"]
+              if r.get("agency_id") == "157" and r.get("route_long_name") == "Maple Leaf"}
+    via = {(r["service_id"], r.get("trip_short_name")): r["trip_id"]
+           for r in tables["trips.txt"] if r["route_id"] in routes}
+    if not via:
+        return stop_times
+    result = list(stop_times)
+    for trip in trips:
+        number = trip.get("trip_short_name")
+        partner = {"63": "7098", "64": "7097"}.get(number)
+        if not partner:
+            continue
+        other = via.get((trip["service_id"], partner))
+        if not other:
+            continue
+        own = [r for r in result if r["trip_id"] == trip["trip_id"]]
+        if not any(r["stop_id"] == "TWO" for r in own):
+            continue
+        extra = [dict(r, trip_id=trip["trip_id"]) for r in tables["stop_times.txt"]
+                 if r["trip_id"] == other and r["stop_id"] in {"SCA", "GMS", "AST", "OKL"}]
+        if not extra:
+            continue
+        result = [r for r in result if r["trip_id"] != trip["trip_id"]]
+        ordered = sorted(own + extra, key=lambda r: tuple(map(int, r["arrival_time"].split(":"))))
+        for seq, row in enumerate(ordered, 1):
+            if row["stop_id"] == "TWO":
+                row = dict(row, pickup_type="1" if number == "63" else "0",
+                           drop_off_type="0" if number == "63" else "1")
+            result.append(dict(row, stop_sequence=str(seq)))
+    return result
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -571,6 +856,9 @@ def normalize_feed(
         row for row in tables["stop_times.txt"]
         if row.get("trip_id") in trip_ids and row.get("stop_id") not in config.exclude_stop_ids
     ]
+    if config.feed_id == "amtrak" and "TWO" in config.in_scope_stop_ids:
+        stop_times = maple_leaf_calls(tables, trips, stop_times)
+        stop_times = pacific_calls(tables, trips, stop_times)
     if config.min_in_scope_stops:
         in_scope_by_trip: dict[str, set[str]] = {}
         for row in stop_times:
@@ -579,6 +867,8 @@ def normalize_feed(
         eligible_trip_ids = {
             trip_id for trip_id, stop_ids_for_trip in in_scope_by_trip.items()
             if len(stop_ids_for_trip) >= config.min_in_scope_stops
+            # Preserve Auto Train board events without importing Florida stops.
+            or (config.feed_id == "amtrak" and stop_ids_for_trip == {"LOR"})
         }
         excluded_trip_count = len(trips) - len(eligible_trip_ids)
         if excluded_trip_count:
@@ -800,7 +1090,24 @@ def derive_stop_event_rows(config, routes, trips, stop_times, stops_by_id, servi
         route = routes[trip["route_id"]]
         direction = direction_for(config, trip)
         ordered_stop_times = sorted(by_trip.get(trip["trip_id"], []), key=lambda row: int(row["stop_sequence"]))
+        if config.feed_id == "path" and ordered_stop_times:
+            terminal = stops_by_id[ordered_stop_times[-1]["stop_id"]]
+            direction = "To " + canonical_stop_name(config, terminal["stop_name"])
+        if config.feed_id in ("mbta", "septa", "marc", "vre", "caltrain", "brightline") and ordered_stop_times:
+            direction = "To " + stops_by_id[ordered_stop_times[-1]["stop_id"]]["stop_name"]
+        if config.feed_id == "amtrak" and ordered_stop_times:
+            terminal = ordered_stop_times[-1]["stop_id"]
+            if terminal in config.stop_id_station_names and (
+                terminal in AMTRAK_MA_RI_STATIONS or terminal in AMTRAK_PA_DE_STATIONS
+                or terminal in AMTRAK_NATIONAL or terminal in AMTRAK_NORTHERN_NEW_ENGLAND
+                or terminal in AMTRAK_MID_ATLANTIC_STATIONS
+            ):
+                direction = "To " + config.stop_id_station_names[terminal]
+            elif terminal == "SFA":
+                direction = "To Sanford, FL"
         raw_notes = raw_notes_for(config, trip, ordered_stop_times, stops_by_id)
+        if config.feed_id == "amtrak" and ordered_stop_times and not in_search_scope(config, terminal):
+            raw_notes += "; continues_beyond_scope=1"
         for sequence, item in enumerate(ordered_stop_times, start=1):
             if config.emit_only_in_scope_stops and not in_search_scope(config, item["stop_id"]):
                 continue
@@ -809,8 +1116,8 @@ def derive_stop_event_rows(config, routes, trips, stop_times, stops_by_id, servi
             rows.append({
                 "agency": config.operator_name,
                 "service_name": service_name_for(config, route),
-                "route_name": route_name_for(config, route),
-                "train_number": next((trip[key] for key in config.train_number_fields if trip.get(key)), trip["trip_id"]),
+                "route_name": trip.get("onward_line") or route_name_for(config, route),
+                "train_number": trip.get("trip_short_name", "") if config.feed_id == "path" else next((trip[key] for key in config.train_number_fields if trip.get(key)), trip["trip_id"]),
                 "direction": direction,
                 "station_id": canonical_station_id(config, station_name, station_id_for),
                 "station_name": station_name,

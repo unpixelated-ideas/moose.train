@@ -3,6 +3,8 @@ const MooseLocale = (() => {
     en: { nativeName: "English", englishName: "English", format: "en-US" },
     ko: { nativeName: "한국어", englishName: "Korean", format: "ko-KR" },
     es: { nativeName: "Español", englishName: "Spanish", format: "es-ES" },
+    fr: { nativeName: "Français", englishName: "French", format: "fr-FR" },
+    zh: { nativeName: "简体中文", englishName: "Simplified Chinese", format: "zh-CN" },
     ga: { nativeName: "Gaeilge", englishName: "Irish", format: "ga-IE" },
     jje: { nativeName: "제주어", englishName: "Jeju", format: "ko-KR", dir: "ltr" },
   };
@@ -28,12 +30,20 @@ const MooseLocale = (() => {
     return overrides[language] ?? languages[normalize(language)].format;
   }
 
+  function scheduleRefreshDate(language, publishedDate) {
+    const match = publishedDate.match(/(\d{4})년 (\d{1,2})월 (\d{1,2})일/u);
+    if (!match) return "";
+    const [, year, month, day] = match.map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return new Intl.DateTimeFormat(format(language), { dateStyle: "long", timeZone: "UTC" }).format(date);
+  }
+
   function apply(language, select) {
     const config = languages[language];
     document.documentElement.lang = language;
     if (config.dir) document.documentElement.dir = config.dir;
     else document.documentElement.removeAttribute("dir");
-    for (const code of ["jje", "ga"]) {
+    for (const code of ["jje", "ga", "fr", "zh"]) {
       if (select.querySelector(`option[value="${code}"]`)) continue;
       const option = new Option(languages[code].nativeName, code);
       option.lang = code;
@@ -54,14 +64,15 @@ const MooseLocale = (() => {
         for (const element of notices.values()) element.hidden = true;
         select.focus();
       });
-      select.closest("label, .setting-row, .setting").after(notice);
+      const anchor = select.closest("[data-language-notice-anchor]") || select.closest("label, .setting-row, .setting");
+      anchor.after(notice);
       notices.set(select, notice);
     }
     if (notices.has(select)) notices.get(select).hidden = language !== "jje" || dismissed;
 
     // Footer navigation on the informational pages has static hrefs.
     for (const link of document.querySelectorAll("a[data-locale-link]")) {
-      if (language === "jje" || language === "ga") {
+      if (["jje", "ga", "fr", "zh"].includes(language)) {
         const url = new URL(link.dataset.localeLink, location.href);
         url.searchParams.set("lang", language);
         link.href = url.href;
@@ -82,5 +93,5 @@ const MooseLocale = (() => {
     refreshDismissal();
     document.querySelectorAll("input, textarea").forEach(styleHistoricalInput);
   });
-  return { normalize, fromUrl, format, apply };
+  return { normalize, fromUrl, format, scheduleRefreshDate, apply };
 })();

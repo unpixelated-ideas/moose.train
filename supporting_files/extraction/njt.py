@@ -47,7 +47,6 @@ def njt_feed_config(today: dt.date | None = None) -> GtfsFeedConfig:
         # The feed includes substitute buses on the Port Jervis and Gladstone rail routes.
         exclude_block_ids={"PJBUS"},
         exclude_block_id_pattern=r"GBUS[0-9]+",
-        exclude_stop_ids={"1"},  # Philadelphia 30th Street is outside the expansion area.
         expected_stop_names={key: value["source_name"] for key, value in stations.items()},
         validate_output=lambda normalized, rows: validate_njt_output(normalized, rows, today),
     )

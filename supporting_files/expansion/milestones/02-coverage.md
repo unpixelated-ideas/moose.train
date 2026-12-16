@@ -1,0 +1,588 @@
+# Milestone 2 station inventory
+
+Six operators, 63 operator/service pairs including one date-specific event service, 580 station IDs in both products. The MBTA winter feed adds 133 IDs beginning MBTA_ and uses nine existing Amtrak IDs. Massachusetts and Rhode Island are covered for scheduled MBTA commuter rail. The prior inventory is in milestones/01-coverage.md. Remaining geographic work follows EXPANSION_PLAN.md.
+
+New conflicts are Auburndale, Bridgewater, Forest Hills, Kingston, Lawrence and Wakefield. Existing conflicts are Broadway, Hawthorne, Madison, Murray Hill, Westport and Westwood. Labels use railroad qualifiers. Unsuffixed bookmarks retain the original station. City groups are excluded.
+
+|ID|Station|Scheduled services on both surfaces|
+|---|---|---|
+|ALB | Albany-Rensselaer | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|AMS | Amsterdam | Amtrak Empire Service, Amtrak Maple Leaf|
+|ANS | Ansonia | Metro-North Waterbury Branch|
+|BBY | Boston Back Bay | Amtrak Acela, Amtrak Lake Shore Limited, Amtrak Northeast Regional, MBTA Foxboro Event Service, MBTA Framingham/Worcester Line, MBTA Franklin/Foxboro Line, MBTA Needham Line, MBTA Providence/Stoughton Line|
+|BCF | Beacon Falls | Metro-North Waterbury Branch|
+|BER | Berlin | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, CTrail Hartford Line|
+|BFX | Buffalo-Exchange Street | Amtrak Empire Service, Amtrak Maple Leaf|
+|BON | Boston North Station | Amtrak Downeaster, MBTA Fitchburg Line, MBTA Haverhill Line, MBTA Lowell Line, MBTA Newburyport/Rockport Line|
+|BOS | Boston South Station | Amtrak Acela, Amtrak Lake Shore Limited, Amtrak Northeast Regional, MBTA Fairmount Line, MBTA Fall River/New Bedford Line, MBTA Foxboro Event Service, MBTA Framingham/Worcester Line, MBTA Franklin/Foxboro Line, MBTA Greenbush Line, MBTA Kingston Line, MBTA Needham Line, MBTA Providence/Stoughton Line|
+|BRA | Branford | CTrail Shore Line East|
+|BRP | Bridgeport | Amtrak Northeast Regional, Amtrak Vermonter, Metro-North New Haven Line, Metro-North Waterbury Branch|
+|BTH | Bethel | Metro-North Danbury Branch|
+|BUF | Buffalo-Depew | Amtrak Empire Service, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|BVL | Branchville | Metro-North Danbury Branch|
+|CLIN | Clinton | CTrail Shore Line East|
+|CND | Cannondale | Metro-North Danbury Branch|
+|COB | Cos Cob | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|CRT | Croton-Harmon | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Lake Shore Limited, Amtrak Maple Leaf, Metro-North Hudson Line|
+|DAN | Danbury | Metro-North Danbury Branch|
+|DAR | Darien | Metro-North Danbury Branch, Metro-North New Haven Line|
+|DBY | Derby-Shelton | Metro-North Waterbury Branch|
+|ENW | East Norwalk | Metro-North New Haven Line|
+|EWR | Newark Airport Rail Station | Amtrak Keystone Service, Amtrak Northeast Regional, NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor|
+|FED | Fort Edward-Glens Falls | Amtrak Adirondack, Amtrak Ethan Allen Express|
+|FFB | Fairfield-Black Rock | Metro-North New Haven Line|
+|FFD | Fairfield | Metro-North New Haven Line|
+|FOR | Fordham | Metro-North Harlem Line, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|FRA | Framingham | Amtrak Lake Shore Limited, MBTA Framingham/Worcester Line|
+|FTC | Fort Ticonderoga | Amtrak Adirondack|
+|GCT | Grand Central | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR Port Washington Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch, Metro-North Danbury Branch, Metro-North Harlem Line, Metro-North Hudson Line, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|GFD | Greenfield | Amtrak Valley Flyer, Amtrak Vermonter|
+|GLB | Glenbrook | Metro-North New Canaan Branch|
+|GNF | Green's Farms | Metro-North New Haven Line|
+|GRE | Greenwich | Metro-North Danbury Branch, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|GUI | Guilford | CTrail Shore Line East|
+|H125 | Harlem-125th St. | Metro-North Danbury Branch, Metro-North Harlem Line, Metro-North Hudson Line, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|HAR | Harrison | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|HFD | Hartford | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, Amtrak Vermonter, CTrail Hartford Line|
+|HHL | Haverhill | Amtrak Downeaster, MBTA Haverhill Line|
+|HLK | Holyoke | Amtrak Valley Flyer, Amtrak Vermonter|
+|HUD | Hudson | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Maple Leaf|
+|KIN | Kingston | Amtrak Northeast Regional|
+|LAR | Larchmont | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|LIRR_1 | Albertson | LIRR Oyster Bay Branch|
+|LIRR_100 | Islip | LIRR Montauk Branch|
+|LIRR_101 | Inwood | LIRR Far Rockaway Branch|
+|LIRR_102 | Jamaica | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Montauk Branch, LIRR Oyster Bay Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch|
+|LIRR_107 | Kew Gardens | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch|
+|LIRR_11 | Broadway | LIRR Port Washington Branch|
+|LIRR_111 | Kings Park | LIRR Port Jefferson Branch|
+|LIRR_113 | Long Beach | LIRR Long Beach Branch|
+|LIRR_114 | Lawrence | LIRR Far Rockaway Branch|
+|LIRR_117 | Lindenhurst | LIRR Babylon Branch|
+|LIRR_118 | Long Island City | LIRR Montauk Branch, LIRR Oyster Bay Branch, LIRR Port Jefferson Branch|
+|LIRR_119 | Locust Manor | LIRR Far Rockaway Branch, LIRR Long Beach Branch|
+|LIRR_120 | Little Neck | LIRR Port Washington Branch|
+|LIRR_122 | Laurelton | LIRR Babylon Branch, LIRR Far Rockaway Branch, LIRR Long Beach Branch|
+|LIRR_123 | Locust Valley | LIRR Oyster Bay Branch|
+|LIRR_124 | Lakeview | LIRR West Hempstead Branch|
+|LIRR_125 | Lynbrook | LIRR Babylon Branch, LIRR Long Beach Branch|
+|LIRR_126 | Mattituck | LIRR Greenport Service|
+|LIRR_127 | Merillon Avenue | LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_129 | Medford | LIRR Greenport Service|
+|LIRR_13 | Bridgehampton | LIRR Montauk Branch|
+|LIRR_130 | Murray Hill | LIRR Port Washington Branch|
+|LIRR_131 | Manhasset | LIRR Port Washington Branch|
+|LIRR_132 | Mineola | LIRR Montauk Branch, LIRR Oyster Bay Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_135 | Massapequa Park | LIRR Babylon Branch|
+|LIRR_136 | Massapequa | LIRR Babylon Branch|
+|LIRR_14 | Stony Brook | LIRR Port Jefferson Branch|
+|LIRR_140 | Mastic-Shirley | LIRR Montauk Branch|
+|LIRR_141 | Montauk | LIRR Montauk Branch|
+|LIRR_142 | Malverne | LIRR West Hempstead Branch|
+|LIRR_148 | Nostrand Avenue | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR West Hempstead Branch|
+|LIRR_149 | Nassau Boulevard | LIRR Hempstead Branch|
+|LIRR_152 | New Hyde Park | LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_153 | Northport | LIRR Port Jefferson Branch|
+|LIRR_154 | Oyster Bay | LIRR Oyster Bay Branch|
+|LIRR_155 | Oceanside | LIRR Long Beach Branch|
+|LIRR_157 | Oakdale | LIRR Montauk Branch|
+|LIRR_16 | Bellmore | LIRR Babylon Branch|
+|LIRR_162 | Plandome | LIRR Port Washington Branch|
+|LIRR_163 | Patchogue | LIRR Montauk Branch|
+|LIRR_164 | Port Jefferson | LIRR Port Jefferson Branch|
+|LIRR_165 | Pinelawn | LIRR Ronkonkoma Branch|
+|LIRR_171 | Port Washington | LIRR Port Washington Branch|
+|LIRR_175 | Queens Village | LIRR Hempstead Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_176 | Riverhead | LIRR Greenport Service|
+|LIRR_179 | Ronkonkoma | LIRR Greenport Service, LIRR Ronkonkoma Branch|
+|LIRR_180 | Rosedale | LIRR Far Rockaway Branch, LIRR Long Beach Branch|
+|LIRR_182 | Roslyn | LIRR Oyster Bay Branch|
+|LIRR_183 | Rockville Centre | LIRR Babylon Branch|
+|LIRR_184 | St. Albans | LIRR Babylon Branch, LIRR West Hempstead Branch|
+|LIRR_185 | Sea Cliff | LIRR Oyster Bay Branch|
+|LIRR_187 | Seaford | LIRR Babylon Branch|
+|LIRR_190 | Southold | LIRR Greenport Service|
+|LIRR_191 | Southampton | LIRR Montauk Branch|
+|LIRR_193 | St. James | LIRR Port Jefferson Branch|
+|LIRR_195 | Stewart Manor | LIRR Hempstead Branch|
+|LIRR_198 | Speonk | LIRR Montauk Branch|
+|LIRR_199 | Mets-Willets Point | LIRR Port Washington Branch|
+|LIRR_2 | Auburndale | LIRR Port Washington Branch|
+|LIRR_20 | Bethpage | LIRR Ronkonkoma Branch|
+|LIRR_202 | Smithtown | LIRR Port Jefferson Branch|
+|LIRR_204 | Sayville | LIRR Montauk Branch|
+|LIRR_205 | Syosset | LIRR Port Jefferson Branch|
+|LIRR_21 | Bellport | LIRR Montauk Branch|
+|LIRR_211 | Valley Stream | LIRR Babylon Branch, LIRR Far Rockaway Branch, LIRR Long Beach Branch|
+|LIRR_213 | Westbury | LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_214 | Woodside | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR Port Washington Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch|
+|LIRR_215 | Wantagh | LIRR Babylon Branch|
+|LIRR_216 | West Hempstead | LIRR West Hempstead Branch|
+|LIRR_217 | Woodmere | LIRR Far Rockaway Branch|
+|LIRR_219 | Westwood | LIRR West Hempstead Branch|
+|LIRR_220 | Wyandanch | LIRR Ronkonkoma Branch|
+|LIRR_223 | Yaphank-BNL | LIRR Greenport Service|
+|LIRR_225 | Baldwin | LIRR Babylon Branch|
+|LIRR_226 | Merrick | LIRR Babylon Branch|
+|LIRR_23 | Bellerose | LIRR Hempstead Branch|
+|LIRR_233 | Westhampton | LIRR Montauk Branch|
+|LIRR_241 | Atlantic Terminal | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch|
+|LIRR_25 | Bayside | LIRR Port Washington Branch|
+|LIRR_26 | Bay Shore | LIRR Montauk Branch|
+|LIRR_27 | Babylon | LIRR Babylon Branch, LIRR Montauk Branch|
+|LIRR_29 | Brentwood | LIRR Ronkonkoma Branch|
+|LIRR_31 | Centre Avenue | LIRR Long Beach Branch|
+|LIRR_32 | Cedarhurst | LIRR Far Rockaway Branch|
+|LIRR_33 | Central Islip | LIRR Ronkonkoma Branch|
+|LIRR_359 | Elmont-UBS Arena | LIRR Hempstead Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_36 | Country Life Press | LIRR Hempstead Branch|
+|LIRR_38 | Copiague | LIRR Babylon Branch|
+|LIRR_39 | Carle Place | LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_4 | Amagansett | LIRR Montauk Branch|
+|LIRR_40 | Cold Spring Harbor | LIRR Port Jefferson Branch|
+|LIRR_42 | Douglaston | LIRR Port Washington Branch|
+|LIRR_44 | Deer Park | LIRR Ronkonkoma Branch|
+|LIRR_48 | East Hampton | LIRR Montauk Branch|
+|LIRR_50 | East New York | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR West Hempstead Branch|
+|LIRR_51 | East Rockaway | LIRR Long Beach Branch|
+|LIRR_52 | East Williston | LIRR Oyster Bay Branch|
+|LIRR_55 | Forest Hills | LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch|
+|LIRR_56 | Flushing Main Street | LIRR Port Washington Branch|
+|LIRR_59 | Farmingdale | LIRR Ronkonkoma Branch|
+|LIRR_63 | Floral Park | LIRR Hempstead Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_64 | Freeport | LIRR Babylon Branch|
+|LIRR_65 | Far Rockaway | LIRR Far Rockaway Branch|
+|LIRR_66 | Gibson | LIRR Far Rockaway Branch|
+|LIRR_67 | Glen Cove | LIRR Oyster Bay Branch|
+|LIRR_68 | Garden City | LIRR Hempstead Branch|
+|LIRR_71 | Glen Head | LIRR Oyster Bay Branch|
+|LIRR_72 | Great Neck | LIRR Port Washington Branch|
+|LIRR_73 | Greenport | LIRR Greenport Service|
+|LIRR_74 | Great River | LIRR Montauk Branch|
+|LIRR_76 | Glen Street | LIRR Oyster Bay Branch|
+|LIRR_77 | Greenvale | LIRR Oyster Bay Branch|
+|LIRR_78 | Greenlawn | LIRR Port Jefferson Branch|
+|LIRR_8 | Amityville | LIRR Babylon Branch|
+|LIRR_83 | Hampton Bays | LIRR Montauk Branch|
+|LIRR_84 | Hempstead | LIRR Hempstead Branch|
+|LIRR_85 | Hempstead Gardens | LIRR West Hempstead Branch|
+|LIRR_89 | Hollis | LIRR Hempstead Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_90 | Hunterspoint Avenue | LIRR Montauk Branch, LIRR Oyster Bay Branch, LIRR Port Jefferson Branch|
+|LIRR_91 | Huntington | LIRR Port Jefferson Branch|
+|LIRR_92 | Hicksville | LIRR Montauk Branch, LIRR Port Jefferson Branch, LIRR Ronkonkoma Branch|
+|LIRR_94 | Hewlett | LIRR Far Rockaway Branch|
+|LIRR_99 | Island Park | LIRR Long Beach Branch|
+|MAD | Madison | CTrail Shore Line East|
+|MAM | Mamaroneck | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|MBTA_DB-0095 | Readville | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2205 | Fairmount | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2222 | Blue Hill Avenue | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2230 | Morton Street | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2240 | Talbot Avenue | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2249 | Four Corners/Geneva | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2258 | Uphams Corner | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_DB-2265 | Newmarket | MBTA Fairmount Line, MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_ER-0117 | Lynn Interim | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0128 | Swampscott | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0168 | Salem | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0183 | Beverly | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0208 | North Beverly | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0227 | Hamilton/Wenham | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0276 | Ipswich | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0312 | Rowley | MBTA Newburyport/Rockport Line|
+|MBTA_ER-0362 | Newburyport | MBTA Newburyport/Rockport Line|
+|MBTA_FB-0109 | Endicott | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0118 | Dedham Corporate Center | MBTA Foxboro Event Service, MBTA Franklin/Foxboro Line|
+|MBTA_FB-0125 | Islington | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0143 | Norwood Depot | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0148 | Norwood Central | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0166 | Windsor Gardens | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0191 | Walpole | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0230 | Norfolk | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0275 | Franklin | MBTA Franklin/Foxboro Line|
+|MBTA_FB-0303 | Forge Park/495 | MBTA Franklin/Foxboro Line|
+|MBTA_FR-0064 | Belmont | MBTA Fitchburg Line|
+|MBTA_FR-0074 | Waverley | MBTA Fitchburg Line|
+|MBTA_FR-0098 | Waltham | MBTA Fitchburg Line|
+|MBTA_FR-0115 | Brandeis/Roberts | MBTA Fitchburg Line|
+|MBTA_FR-0132 | Kendal Green | MBTA Fitchburg Line|
+|MBTA_FR-0147 | Silver Hill | MBTA Fitchburg Line|
+|MBTA_FR-0167 | Lincoln | MBTA Fitchburg Line|
+|MBTA_FR-0201 | Concord | MBTA Fitchburg Line|
+|MBTA_FR-0219 | West Concord | MBTA Fitchburg Line|
+|MBTA_FR-0253 | South Acton | MBTA Fitchburg Line|
+|MBTA_FR-0301 | Littleton/Route 495 | MBTA Fitchburg Line|
+|MBTA_FR-0361 | Ayer | MBTA Fitchburg Line|
+|MBTA_FR-0394 | Shirley | MBTA Fitchburg Line|
+|MBTA_FR-0451 | North Leominster | MBTA Fitchburg Line|
+|MBTA_FR-0494 | Fitchburg | MBTA Fitchburg Line|
+|MBTA_FR-3338 | Wachusett | MBTA Fitchburg Line|
+|MBTA_FRS-0054 | Freetown | MBTA Fall River/New Bedford Line|
+|MBTA_FRS-0109 | Fall River Depot | MBTA Fall River/New Bedford Line|
+|MBTA_FS-0049 | Foxboro | MBTA Foxboro Event Service, MBTA Franklin/Foxboro Line|
+|MBTA_GB-0198 | Montserrat | MBTA Newburyport/Rockport Line|
+|MBTA_GB-0229 | Beverly Farms | MBTA Newburyport/Rockport Line|
+|MBTA_GB-0254 | Manchester | MBTA Newburyport/Rockport Line|
+|MBTA_GB-0296 | West Gloucester | MBTA Newburyport/Rockport Line|
+|MBTA_GB-0316 | Gloucester | MBTA Newburyport/Rockport Line|
+|MBTA_GB-0353 | Rockport | MBTA Newburyport/Rockport Line|
+|MBTA_GRB-0118 | Weymouth Landing/East Braintree | MBTA Greenbush Line|
+|MBTA_GRB-0146 | East Weymouth | MBTA Greenbush Line|
+|MBTA_GRB-0162 | West Hingham | MBTA Greenbush Line|
+|MBTA_GRB-0183 | Nantasket Junction | MBTA Greenbush Line|
+|MBTA_GRB-0199 | Cohasset | MBTA Greenbush Line|
+|MBTA_GRB-0233 | North Scituate | MBTA Greenbush Line|
+|MBTA_GRB-0276 | Greenbush | MBTA Greenbush Line|
+|MBTA_KB-0351 | Kingston | MBTA Kingston Line|
+|MBTA_MBS-0350 | Middleborough | MBTA Fall River/New Bedford Line|
+|MBTA_MM-0150 | Holbrook/Randolph | MBTA Fall River/New Bedford Line|
+|MBTA_MM-0186 | Montello | MBTA Fall River/New Bedford Line|
+|MBTA_MM-0200 | Brockton | MBTA Fall River/New Bedford Line|
+|MBTA_MM-0219 | Campello | MBTA Fall River/New Bedford Line|
+|MBTA_MM-0277 | Bridgewater | MBTA Fall River/New Bedford Line|
+|MBTA_NB-0064 | Roslindale Village | MBTA Needham Line|
+|MBTA_NB-0072 | Bellevue | MBTA Needham Line|
+|MBTA_NB-0076 | Highland | MBTA Needham Line|
+|MBTA_NB-0080 | West Roxbury | MBTA Needham Line|
+|MBTA_NB-0109 | Hersey | MBTA Needham Line|
+|MBTA_NB-0120 | Needham Junction | MBTA Needham Line|
+|MBTA_NB-0127 | Needham Center | MBTA Needham Line|
+|MBTA_NB-0137 | Needham Heights | MBTA Needham Line|
+|MBTA_NBM-0374 | East Taunton | MBTA Fall River/New Bedford Line|
+|MBTA_NBM-0523 | Church Street | MBTA Fall River/New Bedford Line|
+|MBTA_NBM-0546 | New Bedford | MBTA Fall River/New Bedford Line|
+|MBTA_NEC-1659 | Wickford Junction | MBTA Providence/Stoughton Line|
+|MBTA_NEC-1768 | TF Green Airport | MBTA Providence/Stoughton Line|
+|MBTA_NEC-1891 | Pawtucket/Central Falls | MBTA Foxboro Event Service, MBTA Providence/Stoughton Line|
+|MBTA_NEC-1919 | South Attleboro | MBTA Providence/Stoughton Line|
+|MBTA_NEC-1969 | Attleboro | MBTA Foxboro Event Service, MBTA Providence/Stoughton Line|
+|MBTA_NEC-2040 | Mansfield | MBTA Foxboro Event Service, MBTA Providence/Stoughton Line|
+|MBTA_NEC-2108 | Sharon | MBTA Providence/Stoughton Line|
+|MBTA_NEC-2139 | Canton Junction | MBTA Providence/Stoughton Line|
+|MBTA_NEC-2203 | Hyde Park | MBTA Franklin/Foxboro Line, MBTA Providence/Stoughton Line|
+|MBTA_NHRML-0055 | West Medford | MBTA Lowell Line|
+|MBTA_NHRML-0073 | Wedgemere | MBTA Lowell Line|
+|MBTA_NHRML-0078 | Winchester Center | MBTA Lowell Line|
+|MBTA_NHRML-0152 | Wilmington | MBTA Lowell Line|
+|MBTA_NHRML-0218 | North Billerica | MBTA Lowell Line|
+|MBTA_NHRML-0254 | Lowell | MBTA Lowell Line|
+|MBTA_PB-0158 | South Weymouth | MBTA Kingston Line|
+|MBTA_PB-0194 | Abington | MBTA Kingston Line|
+|MBTA_PB-0212 | Whitman | MBTA Kingston Line|
+|MBTA_PB-0245 | Hanson | MBTA Kingston Line|
+|MBTA_PB-0281 | Halifax | MBTA Kingston Line|
+|MBTA_SB-0156 | Canton Center | MBTA Providence/Stoughton Line|
+|MBTA_SB-0189 | Stoughton | MBTA Providence/Stoughton Line|
+|MBTA_WML-0025 | Lansdowne | MBTA Framingham/Worcester Line|
+|MBTA_WML-0035 | Boston Landing | MBTA Framingham/Worcester Line|
+|MBTA_WML-0081 | Newtonville | MBTA Framingham/Worcester Line|
+|MBTA_WML-0091 | West Newton | MBTA Framingham/Worcester Line|
+|MBTA_WML-0102 | Auburndale | MBTA Framingham/Worcester Line|
+|MBTA_WML-0125 | Wellesley Farms | MBTA Framingham/Worcester Line|
+|MBTA_WML-0135 | Wellesley Hills | MBTA Framingham/Worcester Line|
+|MBTA_WML-0147 | Wellesley Square | MBTA Framingham/Worcester Line|
+|MBTA_WML-0177 | Natick Center | MBTA Framingham/Worcester Line|
+|MBTA_WML-0199 | West Natick | MBTA Framingham/Worcester Line|
+|MBTA_WML-0252 | Ashland | MBTA Framingham/Worcester Line|
+|MBTA_WML-0274 | Southborough | MBTA Framingham/Worcester Line|
+|MBTA_WML-0340 | Westborough | MBTA Framingham/Worcester Line|
+|MBTA_WML-0364 | Grafton | MBTA Framingham/Worcester Line|
+|MBTA_WR-0062 | Wyoming Hill | MBTA Haverhill Line|
+|MBTA_WR-0067 | Melrose/Cedar Park | MBTA Haverhill Line|
+|MBTA_WR-0075 | Melrose Highlands | MBTA Haverhill Line|
+|MBTA_WR-0085 | Greenwood | MBTA Haverhill Line|
+|MBTA_WR-0099 | Wakefield | MBTA Haverhill Line|
+|MBTA_WR-0120 | Reading | MBTA Haverhill Line|
+|MBTA_WR-0163 | North Wilmington | MBTA Haverhill Line|
+|MBTA_WR-0205 | Ballardvale | MBTA Haverhill Line|
+|MBTA_WR-0228 | Andover | MBTA Haverhill Line|
+|MBTA_WR-0264 | Lawrence | MBTA Haverhill Line|
+|MBTA_WR-0325 | Bradford | MBTA Haverhill Line|
+|MBTA_brntn | Braintree | MBTA Fall River/New Bedford Line, MBTA Kingston Line|
+|MBTA_chels | Chelsea | MBTA Newburyport/Rockport Line|
+|MBTA_forhl | Forest Hills | MBTA Franklin/Foxboro Line, MBTA Needham Line, MBTA Providence/Stoughton Line|
+|MBTA_jfk | JFK/UMass | MBTA Fall River/New Bedford Line, MBTA Greenbush Line, MBTA Kingston Line|
+|MBTA_mlmnl | Malden Center | MBTA Haverhill Line|
+|MBTA_ogmnl | Oak Grove | MBTA Haverhill Line|
+|MBTA_portr | Porter | MBTA Fitchburg Line|
+|MBTA_qnctr | Quincy Center | MBTA Fall River/New Bedford Line, MBTA Greenbush Line, MBTA Kingston Line|
+|MBTA_rugg | Ruggles | MBTA Franklin/Foxboro Line, MBTA Needham Line, MBTA Providence/Stoughton Line|
+|MDN | Meriden | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, Amtrak Vermonter, CTrail Hartford Line|
+|MET | Metropark | Amtrak Acela, Amtrak Carolinian, Amtrak Crescent, Amtrak Keystone Service, Amtrak Northeast Regional, Amtrak Palmetto, Amtrak Pennsylvanian, Amtrak Vermonter, NJ Transit Northeast Corridor|
+|MIL | Milford | Metro-North New Haven Line|
+|MNR_10 | University Heights | Metro-North Hudson Line|
+|MNR_100 | Harlem Valley-Wingdale | Metro-North Harlem Line|
+|MNR_101 | Dover Plains | Metro-North Harlem Line|
+|MNR_11 | Marble Hill | Metro-North Hudson Line|
+|MNR_14 | Spuyten Duyvil | Metro-North Hudson Line|
+|MNR_16 | Riverdale | Metro-North Hudson Line|
+|MNR_17 | Ludlow | Metro-North Hudson Line|
+|MNR_176 | Tenmile River | Metro-North Harlem Line|
+|MNR_177 | Wassaic | Metro-North Harlem Line|
+|MNR_19 | Glenwood | Metro-North Hudson Line|
+|MNR_20 | Greystone | Metro-North Hudson Line|
+|MNR_22 | Hastings-on-Hudson | Metro-North Hudson Line|
+|MNR_23 | Dobbs Ferry | Metro-North Hudson Line|
+|MNR_24 | Ardsley-on-Hudson | Metro-North Hudson Line|
+|MNR_25 | Irvington | Metro-North Hudson Line|
+|MNR_27 | Tarrytown | Metro-North Hudson Line|
+|MNR_29 | Philipse Manor | Metro-North Hudson Line|
+|MNR_30 | Scarborough | Metro-North Hudson Line|
+|MNR_31 | Ossining | Metro-North Hudson Line|
+|MNR_37 | Cortlandt | Metro-North Hudson Line|
+|MNR_39 | Peekskill | Metro-North Hudson Line|
+|MNR_40 | Manitou | Metro-North Hudson Line|
+|MNR_42 | Garrison | Metro-North Hudson Line|
+|MNR_43 | Cold Spring | Metro-North Hudson Line|
+|MNR_46 | Beacon | Metro-North Hudson Line|
+|MNR_49 | New Hamburg | Metro-North Hudson Line|
+|MNR_54 | Melrose | Metro-North Harlem Line|
+|MNR_55 | Tremont | Metro-North Harlem Line|
+|MNR_57 | Botanical Garden | Metro-North Harlem Line|
+|MNR_58 | Williams Bridge | Metro-North Harlem Line|
+|MNR_59 | Woodlawn | Metro-North Harlem Line|
+|MNR_61 | Wakefield | Metro-North Harlem Line|
+|MNR_62 | Mt Vernon West | Metro-North Harlem Line|
+|MNR_64 | Fleetwood | Metro-North Harlem Line|
+|MNR_65 | Bronxville | Metro-North Harlem Line|
+|MNR_66 | Tuckahoe | Metro-North Harlem Line|
+|MNR_68 | Crestwood | Metro-North Harlem Line|
+|MNR_71 | Scarsdale | Metro-North Harlem Line|
+|MNR_72 | Hartsdale | Metro-North Harlem Line|
+|MNR_74 | White Plains | Metro-North Harlem Line|
+|MNR_76 | North White Plains | Metro-North Harlem Line|
+|MNR_78 | Valhalla | Metro-North Harlem Line|
+|MNR_79 | Mt Pleasant | Metro-North Harlem Line|
+|MNR_80 | Hawthorne | Metro-North Harlem Line|
+|MNR_81 | Pleasantville | Metro-North Harlem Line|
+|MNR_83 | Chappaqua | Metro-North Harlem Line|
+|MNR_84 | Mt Kisco | Metro-North Harlem Line|
+|MNR_85 | Bedford Hills | Metro-North Harlem Line|
+|MNR_86 | Katonah | Metro-North Harlem Line|
+|MNR_88 | Goldens Bridge | Metro-North Harlem Line|
+|MNR_89 | Purdy's | Metro-North Harlem Line|
+|MNR_9 | Morris Heights | Metro-North Hudson Line|
+|MNR_90 | Croton Falls | Metro-North Harlem Line|
+|MNR_91 | Brewster | Metro-North Harlem Line|
+|MNR_94 | Southeast | Metro-North Harlem Line|
+|MNR_97 | Patterson | Metro-North Harlem Line|
+|MNR_98 | Pawling | Metro-North Harlem Line|
+|MNR_99 | Appalachian Trail | Metro-North Harlem Line|
+|MRT7 | Merritt 7 | Metro-North Danbury Branch|
+|MVE | Mount Vernon East | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|MYS | Mystic | Amtrak Northeast Regional|
+|NAU | Naugatuck | Metro-North Waterbury Branch|
+|NCN | New Canaan | Metro-North New Canaan Branch|
+|NFL | Niagara Falls | Amtrak Empire Service, Amtrak Maple Leaf|
+|NHT | Northampton | Amtrak Valley Flyer, Amtrak Vermonter|
+|NHV | New Haven Union Station | Amtrak Acela, Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, Amtrak Vermonter, CTrail Hartford Line, CTrail Shore Line East, Metro-North New Haven Line|
+|NJT_10 | Atlantic City | NJ Transit Atlantic City Rail Line|
+|NJT_100 | Nanuet | NJ Transit Pascack Valley Line|
+|NJT_101 | Netcong | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_102 | Netherwood | NJ Transit Raritan Valley Line|
+|NJT_103 | New Brunswick | Amtrak Keystone Service, Amtrak Northeast Regional, NJ Transit Northeast Corridor|
+|NJT_104 | New Providence | NJ Transit Gladstone Branch|
+|NJT_106 | Newark Broad Street | NJ Transit Gladstone Branch, NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_108 | North Branch | NJ Transit Raritan Valley Line|
+|NJT_109 | North Elizabeth | NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor|
+|NJT_11 | Avenel | NJ Transit North Jersey Coast Line|
+|NJT_110 | New Bridge Landing | NJ Transit Pascack Valley Line|
+|NJT_111 | Oradell | NJ Transit Pascack Valley Line|
+|NJT_112 | Orange | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_113 | Otisville | NJ Transit Port Jervis Line|
+|NJT_114 | Park Ridge | NJ Transit Pascack Valley Line|
+|NJT_115 | Passaic | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_116 | Paterson | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_117 | Peapack | NJ Transit Gladstone Branch|
+|NJT_118 | Pearl River | NJ Transit Pascack Valley Line|
+|NJT_119 | Perth Amboy | NJ Transit North Jersey Coast Line|
+|NJT_12 | Basking Ridge | NJ Transit Gladstone Branch|
+|NJT_120 | Plainfield | NJ Transit Raritan Valley Line|
+|NJT_121 | Plauderville | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_122 | Point Pleasant Beach | NJ Transit North Jersey Coast Line|
+|NJT_123 | Port Jervis | NJ Transit Port Jervis Line|
+|NJT_124 | Princeton | NJ Transit Princeton Shuttle|
+|NJT_126 | Radburn | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_127 | Rahway | NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor|
+|NJT_128 | Ramsey | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_129 | Raritan | NJ Transit Raritan Valley Line|
+|NJT_13 | Bay Head | NJ Transit North Jersey Coast Line|
+|NJT_130 | Red Bank | NJ Transit North Jersey Coast Line|
+|NJT_131 | Ridgewood | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_132 | River Edge | NJ Transit Pascack Valley Line|
+|NJT_134 | Rutherford | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_135 | Salisbury Mills-Cornwall | NJ Transit Port Jervis Line|
+|NJT_136 | Short Hills | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_137 | Sloatsburg | NJ Transit Port Jervis Line|
+|NJT_138 | Somerville | NJ Transit Raritan Valley Line|
+|NJT_139 | South Amboy | NJ Transit North Jersey Coast Line|
+|NJT_14 | Bay Street | NJ Transit Montclair-Boonton Line|
+|NJT_140 | South Orange | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_141 | Spring Lake | NJ Transit North Jersey Coast Line|
+|NJT_142 | Spring Valley | NJ Transit Pascack Valley Line|
+|NJT_143 | Stirling | NJ Transit Gladstone Branch|
+|NJT_144 | Suffern | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_145 | Summit | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_146 | Teterboro | NJ Transit Pascack Valley Line|
+|NJT_147 | Towaco | NJ Transit Montclair-Boonton Line|
+|NJT_149 | Tuxedo | NJ Transit Port Jervis Line|
+|NJT_15 | Belmar | NJ Transit North Jersey Coast Line|
+|NJT_150 | Upper Montclair | NJ Transit Montclair-Boonton Line|
+|NJT_151 | Waldwick | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_152 | Walnut Street | NJ Transit Montclair-Boonton Line|
+|NJT_153 | Watchung Avenue | NJ Transit Montclair-Boonton Line|
+|NJT_154 | Watsessing Avenue | NJ Transit Montclair-Boonton Line|
+|NJT_155 | Westfield | NJ Transit Raritan Valley Line|
+|NJT_156 | Westwood | NJ Transit Pascack Valley Line|
+|NJT_157 | White House | NJ Transit Raritan Valley Line|
+|NJT_158 | Woodbridge | NJ Transit North Jersey Coast Line|
+|NJT_159 | Woodcliff Lake | NJ Transit Pascack Valley Line|
+|NJT_160 | Wood-Ridge | NJ Transit Pascack Valley Line|
+|NJT_17 | Berkeley Heights | NJ Transit Gladstone Branch|
+|NJT_18 | Bernardsville | NJ Transit Gladstone Branch|
+|NJT_19 | Bloomfield | NJ Transit Montclair-Boonton Line|
+|NJT_2 | Absecon | NJ Transit Atlantic City Rail Line|
+|NJT_20 | Boonton | NJ Transit Montclair-Boonton Line|
+|NJT_21 | Bound Brook | NJ Transit Raritan Valley Line|
+|NJT_22 | Bradley Beach | NJ Transit North Jersey Coast Line|
+|NJT_23 | Brick Church | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_24 | Bridgewater | NJ Transit Raritan Valley Line|
+|NJT_25 | Broadway | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_26 | Campbell Hall | NJ Transit Port Jervis Line|
+|NJT_27 | Chatham | NJ Transit Morris & Essex Line|
+|NJT_28 | Cherry Hill | NJ Transit Atlantic City Rail Line|
+|NJT_29 | Clifton | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_3 | Allendale | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_30 | Convent Station | NJ Transit Morris & Essex Line|
+|NJT_31 | Roselle Park | NJ Transit Raritan Valley Line|
+|NJT_32 | Cranford | NJ Transit Raritan Valley Line|
+|NJT_32905 | Hamilton | NJ Transit Northeast Corridor|
+|NJT_32906 | Jersey Avenue | NJ Transit Northeast Corridor|
+|NJT_33 | Delawanna | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_34 | Denville | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_35 | Dover | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_36 | Dunellen | NJ Transit Raritan Valley Line|
+|NJT_37 | East Orange | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_37169 | Aberdeen-Matawan | NJ Transit North Jersey Coast Line|
+|NJT_38 | Edison | NJ Transit Northeast Corridor|
+|NJT_38081 | Montclair State University | NJ Transit Montclair-Boonton Line|
+|NJT_38105 | Union | NJ Transit Raritan Valley Line|
+|NJT_38417 | Ramsey Route 17 | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_39 | Egg Harbor City | NJ Transit Atlantic City Rail Line|
+|NJT_39472 | Mount Arlington | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_39635 | Wayne Route 23 Transit Center | NJ Transit Montclair-Boonton Line|
+|NJT_4 | Allenhurst | NJ Transit North Jersey Coast Line|
+|NJT_40 | Elberon | NJ Transit North Jersey Coast Line|
+|NJT_40570 | Meadowlands Sports Complex | NJ Transit Meadowlands Rail Line|
+|NJT_41 | Elizabeth | NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor|
+|NJT_42 | Emerson | NJ Transit Pascack Valley Line|
+|NJT_43 | Essex Street | NJ Transit Pascack Valley Line|
+|NJT_43298 | Pennsauken Transit Center | NJ Transit Atlantic City Rail Line|
+|NJT_43599 | Wesmont | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_44 | Fanwood | NJ Transit Raritan Valley Line|
+|NJT_45 | Far Hills | NJ Transit Gladstone Branch|
+|NJT_46 | Garfield | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_47 | Garwood | NJ Transit Raritan Valley Line|
+|NJT_48 | Gillette | NJ Transit Gladstone Branch|
+|NJT_49 | Gladstone | NJ Transit Gladstone Branch|
+|NJT_5 | Anderson Street | NJ Transit Pascack Valley Line|
+|NJT_50 | Glen Ridge | NJ Transit Montclair-Boonton Line|
+|NJT_51 | Glen Rock Boro Hall | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_52 | Glen Rock Main Line | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_54 | Hackettstown | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_55 | Hammonton | NJ Transit Atlantic City Rail Line|
+|NJT_57 | Harriman | NJ Transit Port Jervis Line|
+|NJT_58 | Hawthorne | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_59 | Hazlet | NJ Transit North Jersey Coast Line|
+|NJT_6 | Annandale | NJ Transit Raritan Valley Line|
+|NJT_60 | High Bridge | NJ Transit Raritan Valley Line|
+|NJT_61 | Highland Avenue | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_62 | Hillsdale | NJ Transit Pascack Valley Line|
+|NJT_63 | Hoboken | NJ Transit Gladstone Branch, NJ Transit Main/Bergen County Line, NJ Transit Meadowlands Rail Line, NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line, NJ Transit Pascack Valley Line, NJ Transit Port Jervis Line|
+|NJT_64 | Ho-Ho-Kus | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_67 | Lake Hopatcong | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_68 | Lebanon | NJ Transit Raritan Valley Line|
+|NJT_69 | Lincoln Park | NJ Transit Montclair-Boonton Line|
+|NJT_70 | Linden | NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor|
+|NJT_71 | Lindenwold | NJ Transit Atlantic City Rail Line|
+|NJT_72 | Little Falls | NJ Transit Montclair-Boonton Line|
+|NJT_73 | Little Silver | NJ Transit North Jersey Coast Line|
+|NJT_74 | Long Branch | NJ Transit North Jersey Coast Line|
+|NJT_75 | Lyndhurst | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_76 | Lyons | NJ Transit Gladstone Branch|
+|NJT_77 | Madison | NJ Transit Morris & Essex Line|
+|NJT_78 | Mahwah | NJ Transit Main/Bergen County Line, NJ Transit Port Jervis Line|
+|NJT_79 | Manasquan | NJ Transit North Jersey Coast Line|
+|NJT_8 | Asbury Park | NJ Transit North Jersey Coast Line|
+|NJT_81 | Maplewood | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_84 | Metuchen | NJ Transit Northeast Corridor|
+|NJT_85 | Middletown, NJ | NJ Transit North Jersey Coast Line|
+|NJT_86 | Middletown, NY | NJ Transit Port Jervis Line|
+|NJT_87 | Millburn | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_88 | Millington | NJ Transit Gladstone Branch|
+|NJT_89 | Montclair Heights | NJ Transit Montclair-Boonton Line|
+|NJT_9 | Atco | NJ Transit Atlantic City Rail Line|
+|NJT_90 | Montvale | NJ Transit Pascack Valley Line|
+|NJT_91 | Morris Plains | NJ Transit Morris & Essex Line|
+|NJT_92 | Morristown | NJ Transit Morris & Essex Line|
+|NJT_93 | Mount Olive | NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line|
+|NJT_94 | Mount Tabor | NJ Transit Morris & Essex Line|
+|NJT_95 | Mountain Avenue | NJ Transit Montclair-Boonton Line|
+|NJT_96 | Mountain Lakes | NJ Transit Montclair-Boonton Line|
+|NJT_97 | Mountain Station | NJ Transit Gladstone Branch, NJ Transit Morris & Essex Line|
+|NJT_98 | Mountain View | NJ Transit Montclair-Boonton Line|
+|NJT_99 | Murray Hill | NJ Transit Gladstone Branch|
+|NLC | New London | Amtrak Northeast Regional, CTrail Shore Line East|
+|NRO | New Rochelle | Amtrak Northeast Regional, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|NTH | Noroton Heights | Metro-North Danbury Branch, Metro-North New Haven Line|
+|NWK | Newark Penn | Amtrak Acela, Amtrak Cardinal, Amtrak Carolinian, Amtrak Crescent, Amtrak Keystone Service, Amtrak Northeast Regional, Amtrak Palmetto, Amtrak Pennsylvanian, Amtrak Silver Meteor, Amtrak Vermonter, NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor, NJ Transit Raritan Valley Line|
+|NYP | New York Penn | Amtrak Acela, Amtrak Adirondack, Amtrak Cardinal, Amtrak Carolinian, Amtrak Crescent, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Keystone Service, Amtrak Lake Shore Limited, Amtrak Maple Leaf, Amtrak Northeast Regional, Amtrak Palmetto, Amtrak Pennsylvanian, Amtrak Silver Meteor, Amtrak Vermonter, LIRR Babylon Branch, LIRR City Terminal Zone, LIRR Far Rockaway Branch, LIRR Hempstead Branch, LIRR Long Beach Branch, LIRR Montauk Branch, LIRR Oyster Bay Branch, LIRR Port Jefferson Branch, LIRR Port Washington Branch, LIRR Ronkonkoma Branch, LIRR West Hempstead Branch, NJ Transit Gladstone Branch, NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line, NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor, NJ Transit Raritan Valley Line|
+|OGW | Old Greenwich | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|OSB | Old Saybrook | Amtrak Northeast Regional, CTrail Shore Line East|
+|PEL | Pelham | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|PIT | Pittsfield | Amtrak Lake Shore Limited|
+|PJC | Princeton Junction | Amtrak Keystone Service, Amtrak Northeast Regional, NJ Transit Northeast Corridor, NJ Transit Princeton Shuttle|
+|PLB | Plattsburgh | Amtrak Adirondack|
+|POH | Port Henry | Amtrak Adirondack|
+|POR | Port Chester | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|POU | Poughkeepsie | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Lake Shore Limited, Amtrak Maple Leaf, Metro-North Hudson Line|
+|PVD | Providence | Amtrak Acela, Amtrak Northeast Regional, MBTA Foxboro Event Service, MBTA Providence/Stoughton Line|
+|RDG | Redding | Metro-North Danbury Branch|
+|RHI | Rhinecliff | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|RIV | Riverside | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|ROC | Rochester | Amtrak Empire Service, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|ROM | Rome | Amtrak Empire Service, Amtrak Maple Leaf|
+|ROW | Rowayton | Metro-North Danbury Branch, Metro-North New Haven Line|
+|RSP | Rouses Point | Amtrak Adirondack|
+|RTE | Route 128 | Amtrak Acela, Amtrak Northeast Regional, MBTA Providence/Stoughton Line|
+|RYE | Rye | Metro-North New Canaan Branch, Metro-North New Haven Line|
+|SAR | Saratoga Springs | Amtrak Adirondack, Amtrak Ethan Allen Express|
+|SDY | Schenectady | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|SEC | Secaucus Junction | NJ Transit Gladstone Branch, NJ Transit Main/Bergen County Line, NJ Transit Meadowlands Rail Line, NJ Transit Montclair-Boonton Line, NJ Transit Morris & Essex Line, NJ Transit North Jersey Coast Line, NJ Transit Northeast Corridor, NJ Transit Pascack Valley Line, NJ Transit Port Jervis Line, NJ Transit Raritan Valley Line|
+|SEY | Seymour | Metro-North Waterbury Branch|
+|SFD | Stratford | Metro-North New Haven Line, Metro-North Waterbury Branch|
+|SONO | South Norwalk | Metro-North Danbury Branch, Metro-North New Haven Line|
+|SOP | Southport | Metro-North New Haven Line|
+|SPD | Springdale | Metro-North New Canaan Branch|
+|SPG | Springfield | Amtrak Amtrak Hartford Line, Amtrak Lake Shore Limited, Amtrak Northeast Regional, Amtrak Valley Flyer, Amtrak Vermonter, CTrail Hartford Line|
+|STM | Stamford | Amtrak Acela, Amtrak Northeast Regional, Amtrak Vermonter, Metro-North Danbury Branch, Metro-North New Canaan Branch, Metro-North New Haven Line|
+|STS | New Haven State Street | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, CTrail Hartford Line, Metro-North New Haven Line|
+|SYR | Syracuse | Amtrak Empire Service, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|TMH | Talmadge Hill | Metro-North New Canaan Branch|
+|TRE | Trenton | Amtrak Cardinal, Amtrak Carolinian, Amtrak Crescent, Amtrak Keystone Service, Amtrak Northeast Regional, Amtrak Palmetto, Amtrak Pennsylvanian, Amtrak Silver Meteor, Amtrak Vermonter, NJ Transit Northeast Corridor|
+|UCA | Utica | Amtrak Empire Service, Amtrak Lake Shore Limited, Amtrak Maple Leaf|
+|WBK | Westbrook | CTrail Shore Line East|
+|WBY | Waterbury | Metro-North Waterbury Branch|
+|WFD | Wallingford | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, CTrail Hartford Line|
+|WHA | West Haven | Metro-North New Haven Line|
+|WHL | Whitehall | Amtrak Adirondack|
+|WILTON | Wilton | Metro-North Danbury Branch|
+|WLY | Westerly | Amtrak Northeast Regional|
+|WND | Windsor | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, CTrail Hartford Line|
+|WNL | Windsor Locks | Amtrak Amtrak Hartford Line, Amtrak Northeast Regional, Amtrak Valley Flyer, Amtrak Vermonter, CTrail Hartford Line|
+|WOB | Woburn | Amtrak Downeaster, MBTA Lowell Line|
+|WOR | Worcester Union Station | Amtrak Lake Shore Limited, MBTA Framingham/Worcester Line|
+|WPT | Westport | Metro-North New Haven Line|
+|WSP | Westport | Amtrak Adirondack|
+|YANKEES | Yankees-E 153 St | Metro-North Hudson Line|
+|YNY | Yonkers | Amtrak Adirondack, Amtrak Empire Service, Amtrak Ethan Allen Express, Amtrak Maple Leaf, Metro-North Hudson Line|

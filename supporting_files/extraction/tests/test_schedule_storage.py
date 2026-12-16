@@ -12,6 +12,22 @@ SPEC.loader.exec_module(MODULE)
 
 
 class ScheduleStorageTests(unittest.TestCase):
+    def test_publish_only_linked_exports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "supporting_files/assets").mkdir(parents=True)
+            exports = root / "supporting_files/extraction/source_csvs"
+            exports.mkdir(parents=True)
+            (exports.parent / "gtfs_import_metadata.csv").write_text(
+                "feed_id,source_name\nmbta,mbta_current.zip\nmnr,mnr_current.zip\n")
+            for name in ["mbta_old.csv", "mbta_current.csv", "mnr_current.csv.gz"]:
+                (exports / name).write_text("fixture")
+            with patch.object(MODULE, "ROOT", root):
+                MODULE.main()
+            published = root / "_site" / exports.relative_to(root)
+            self.assertEqual({p.name for p in published.iterdir()}, {"mbta_current.csv", "mnr_current.csv.gz"})
+            self.assertTrue((exports / "mbta_old.csv").exists())
+
     def test_package_restores_plain_csv_and_keeps_compressed_source_download(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

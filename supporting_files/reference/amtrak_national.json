@@ -1,0 +1,1498 @@
+{
+  "ABQ": [
+    "Albuquerque Alvarado Transportation Center",
+    "America/Denver"
+  ],
+  "ACD": [
+    "Arcadia Valley Station",
+    "America/Chicago"
+  ],
+  "ADM": [
+    "Ardmore, OK",
+    "America/Chicago"
+  ],
+  "AKY": [
+    "Ashland, KY",
+    "America/New_York"
+  ],
+  "ALC": [
+    "Alliance",
+    "America/New_York"
+  ],
+  "ALI": [
+    "Albion",
+    "America/New_York"
+  ],
+  "ALN": [
+    "Alton",
+    "America/Chicago"
+  ],
+  "ALP": [
+    "Alpine",
+    "America/Chicago"
+  ],
+  "ALY": [
+    "Albany, OR",
+    "America/Los_Angeles"
+  ],
+  "ANA": [
+    "Anaheim",
+    "America/Los_Angeles"
+  ],
+  "ARB": [
+    "Ann Arbor",
+    "America/New_York"
+  ],
+  "ARK": [
+    "Arkadelphia",
+    "America/Chicago"
+  ],
+  "ARN": [
+    "Auburn, CA",
+    "America/Los_Angeles"
+  ],
+  "AST": [
+    "Aldershot, ON",
+    "America/Toronto"
+  ],
+  "ATL": [
+    "Atlanta",
+    "America/New_York"
+  ],
+  "ATN": [
+    "Anniston",
+    "America/Chicago"
+  ],
+  "AUS": [
+    "Austin",
+    "America/Chicago"
+  ],
+  "BAM": [
+    "Bangor",
+    "America/New_York"
+  ],
+  "BAR": [
+    "Barstow",
+    "America/Los_Angeles"
+  ],
+  "BAS": [
+    "Bay St. Louis",
+    "America/New_York"
+  ],
+  "BBK": [
+    "Burbank Downtown",
+    "America/Los_Angeles"
+  ],
+  "BEL": [
+    "Bellingham",
+    "America/Los_Angeles"
+  ],
+  "BEN": [
+    "Benson",
+    "America/Phoenix"
+  ],
+  "BHM": [
+    "Birmingham",
+    "America/Chicago"
+  ],
+  "BIX": [
+    "Biloxi",
+    "America/New_York"
+  ],
+  "BKY": [
+    "Berkeley",
+    "America/Los_Angeles"
+  ],
+  "BMT": [
+    "Beaumont",
+    "America/Chicago"
+  ],
+  "BNC": [
+    "Burlington, NC",
+    "America/New_York"
+  ],
+  "BNG": [
+    "Bingen-White Salmon",
+    "America/Los_Angeles"
+  ],
+  "BNL": [
+    "Bloomington-Normal",
+    "America/Chicago"
+  ],
+  "BRH": [
+    "Brookhaven",
+    "America/Chicago"
+  ],
+  "BRL": [
+    "Burlington, IA",
+    "America/Chicago"
+  ],
+  "BRO": [
+    "Browning",
+    "America/Denver"
+  ],
+  "BTL": [
+    "Battle Creek",
+    "America/New_York"
+  ],
+  "BUR": [
+    "Burbank Airport",
+    "America/Los_Angeles"
+  ],
+  "BYN": [
+    "Bryan",
+    "America/New_York"
+  ],
+  "CAM": [
+    "Camden, SC",
+    "America/New_York"
+  ],
+  "CBR": [
+    "Cleburne",
+    "America/Chicago"
+  ],
+  "CBS": [
+    "Columbus",
+    "America/Chicago"
+  ],
+  "CDL": [
+    "Carbondale",
+    "America/Chicago"
+  ],
+  "CEN": [
+    "Centralia, IL",
+    "America/Chicago"
+  ],
+  "CHI": [
+    "Chicago Union Station",
+    "America/Chicago"
+  ],
+  "CHM": [
+    "Champaign-Urbana",
+    "America/Chicago"
+  ],
+  "CHS": [
+    "Charleston, SC",
+    "America/New_York"
+  ],
+  "CIC": [
+    "Chico",
+    "America/Los_Angeles"
+  ],
+  "CIN": [
+    "Cincinnati Union Terminal",
+    "America/New_York"
+  ],
+  "CLB": [
+    "Columbia",
+    "America/New_York"
+  ],
+  "CLE": [
+    "Cleveland",
+    "America/New_York"
+  ],
+  "CLT": [
+    "Charlotte",
+    "America/New_York"
+  ],
+  "CML": [
+    "Camarillo",
+    "America/Los_Angeles"
+  ],
+  "CMO": [
+    "Chemult",
+    "America/Los_Angeles"
+  ],
+  "COI": [
+    "Connersville",
+    "America/New_York"
+  ],
+  "COX": [
+    "Colfax",
+    "America/Los_Angeles"
+  ],
+  "CPN": [
+    "Carpinteria",
+    "America/Los_Angeles"
+  ],
+  "CRF": [
+    "Crawfordsville",
+    "America/New_York"
+  ],
+  "CRN": [
+    "Creston",
+    "America/Chicago"
+  ],
+  "CRV": [
+    "Carlinville",
+    "America/Chicago"
+  ],
+  "CSN": [
+    "Clemson",
+    "America/New_York"
+  ],
+  "CTL": [
+    "Centralia, WA",
+    "America/Los_Angeles"
+  ],
+  "CUT": [
+    "Cut Bank",
+    "America/Denver"
+  ],
+  "CWT": [
+    "Chatsworth",
+    "America/Los_Angeles"
+  ],
+  "CYN": [
+    "Cary",
+    "America/New_York"
+  ],
+  "DAL": [
+    "Dallas",
+    "America/Chicago"
+  ],
+  "DAV": [
+    "Davis",
+    "America/Los_Angeles"
+  ],
+  "DDG": [
+    "Dodge City",
+    "America/Chicago"
+  ],
+  "DEM": [
+    "Deming",
+    "America/Denver"
+  ],
+  "DEN": [
+    "Denver",
+    "America/Denver"
+  ],
+  "DER": [
+    "Dearborn",
+    "America/New_York"
+  ],
+  "DET": [
+    "Detroit",
+    "America/New_York"
+  ],
+  "DFB": [
+    "Deerfield Beach",
+    "America/New_York"
+  ],
+  "DIL": [
+    "Dillon",
+    "America/New_York"
+  ],
+  "DLB": [
+    "Delray Beach",
+    "America/New_York"
+  ],
+  "DLD": [
+    "DeLand",
+    "America/New_York"
+  ],
+  "DLK": [
+    "Detroit Lakes",
+    "America/Chicago"
+  ],
+  "DNC": [
+    "Durham, NC",
+    "America/New_York"
+  ],
+  "DNK": [
+    "Denmark",
+    "America/New_York"
+  ],
+  "DOA": [
+    "Dowagiac",
+    "America/New_York"
+  ],
+  "DQN": [
+    "Du Quoin",
+    "America/Chicago"
+  ],
+  "DRD": [
+    "Durand",
+    "America/New_York"
+  ],
+  "DRT": [
+    "Del Rio",
+    "America/Chicago"
+  ],
+  "DUN": [
+    "Dunsmuir",
+    "America/Los_Angeles"
+  ],
+  "DVL": [
+    "Devils Lake",
+    "America/Chicago"
+  ],
+  "DWT": [
+    "Dwight",
+    "America/Chicago"
+  ],
+  "DYE": [
+    "Dyer",
+    "America/Chicago"
+  ],
+  "EDM": [
+    "Edmonds",
+    "America/Los_Angeles"
+  ],
+  "EFG": [
+    "Effingham",
+    "America/Chicago"
+  ],
+  "EKH": [
+    "Elkhart",
+    "America/New_York"
+  ],
+  "ELK": [
+    "Elko",
+    "America/Los_Angeles"
+  ],
+  "ELP": [
+    "El Paso",
+    "America/Denver"
+  ],
+  "ELY": [
+    "Elyria",
+    "America/New_York"
+  ],
+  "EMY": [
+    "Emeryville",
+    "America/Los_Angeles"
+  ],
+  "EPH": [
+    "Ephrata",
+    "America/Los_Angeles"
+  ],
+  "ESM": [
+    "Essex, MT",
+    "America/Denver"
+  ],
+  "EUG": [
+    "Eugene",
+    "America/Los_Angeles"
+  ],
+  "EVR": [
+    "Everett",
+    "America/Los_Angeles"
+  ],
+  "FAR": [
+    "Fargo",
+    "America/Chicago"
+  ],
+  "FAY": [
+    "Fayetteville",
+    "America/New_York"
+  ],
+  "FFV": [
+    "Fairfield-Vacaville",
+    "America/Los_Angeles"
+  ],
+  "FLG": [
+    "Flagstaff",
+    "America/Phoenix"
+  ],
+  "FLN": [
+    "Flint",
+    "America/New_York"
+  ],
+  "FLO": [
+    "Florence",
+    "America/New_York"
+  ],
+  "FMD": [
+    "Fort Madison",
+    "America/Chicago"
+  ],
+  "FMG": [
+    "Fort Morgan",
+    "America/Denver"
+  ],
+  "FMT": [
+    "Fremont",
+    "America/Los_Angeles"
+  ],
+  "FTL": [
+    "Fort Lauderdale",
+    "America/New_York"
+  ],
+  "FTN": [
+    "Fulton",
+    "America/Chicago"
+  ],
+  "FTW": [
+    "Fort Worth",
+    "America/Chicago"
+  ],
+  "FUL": [
+    "Fullerton",
+    "America/Los_Angeles"
+  ],
+  "GAC": [
+    "Santa Clara Great America",
+    "America/Los_Angeles"
+  ],
+  "GAS": [
+    "Gastonia",
+    "America/New_York"
+  ],
+  "GBB": [
+    "Galesburg",
+    "America/Chicago"
+  ],
+  "GCK": [
+    "Garden City, KS",
+    "America/Chicago"
+  ],
+  "GDL": [
+    "Glendale",
+    "America/Los_Angeles"
+  ],
+  "GFK": [
+    "Grand Forks",
+    "America/Chicago"
+  ],
+  "GGW": [
+    "Glasgow",
+    "America/Denver"
+  ],
+  "GJT": [
+    "Grand Junction",
+    "America/Denver"
+  ],
+  "GLE": [
+    "Gainesville, TX",
+    "America/Chicago"
+  ],
+  "GLM": [
+    "Gilman",
+    "America/Chicago"
+  ],
+  "GLN": [
+    "Glenview",
+    "America/Chicago"
+  ],
+  "GLP": [
+    "Gallup",
+    "America/Denver"
+  ],
+  "GMS": [
+    "Grimsby, ON",
+    "America/Toronto"
+  ],
+  "GNS": [
+    "Gainesville, GA",
+    "America/New_York"
+  ],
+  "GPK": [
+    "East Glacier Park",
+    "America/Denver"
+  ],
+  "GRA": [
+    "Granby",
+    "America/Denver"
+  ],
+  "GRI": [
+    "Green River",
+    "America/Denver"
+  ],
+  "GRO": [
+    "Greensboro",
+    "America/New_York"
+  ],
+  "GRR": [
+    "Grand Rapids Vernon J. Ehlers Station",
+    "America/New_York"
+  ],
+  "GRV": [
+    "Greenville",
+    "America/New_York"
+  ],
+  "GSC": [
+    "Glenwood Springs",
+    "America/Denver"
+  ],
+  "GTA": [
+    "Goleta",
+    "America/Los_Angeles"
+  ],
+  "GUA": [
+    "Guadalupe",
+    "America/Los_Angeles"
+  ],
+  "GUF": [
+    "Gulfport",
+    "America/New_York"
+  ],
+  "GVB": [
+    "Grover Beach",
+    "America/Los_Angeles"
+  ],
+  "GWD": [
+    "Greenwood, MS",
+    "America/Chicago"
+  ],
+  "HAM": [
+    "Hamlet",
+    "America/New_York"
+  ],
+  "HAS": [
+    "Hastings",
+    "America/Chicago"
+  ],
+  "HAV": [
+    "Havre",
+    "America/Denver"
+  ],
+  "HAY": [
+    "Hayward",
+    "America/Los_Angeles"
+  ],
+  "HAZ": [
+    "Hazlehurst",
+    "America/Chicago"
+  ],
+  "HBG": [
+    "Hattiesburg",
+    "America/Chicago"
+  ],
+  "HEM": [
+    "Hermann",
+    "America/Chicago"
+  ],
+  "HER": [
+    "Helper",
+    "America/Denver"
+  ],
+  "HLD": [
+    "Holdrege",
+    "America/Chicago"
+  ],
+  "HMD": [
+    "Hammond",
+    "America/Chicago"
+  ],
+  "HMI": [
+    "Hammond-Whiting",
+    "America/Chicago"
+  ],
+  "HMW": [
+    "Homewood",
+    "America/Chicago"
+  ],
+  "HOL": [
+    "Hollywood, FL",
+    "America/New_York"
+  ],
+  "HOM": [
+    "Holland",
+    "America/New_York"
+  ],
+  "HOP": [
+    "Hope",
+    "America/Chicago"
+  ],
+  "HOS": [
+    "Houston",
+    "America/Chicago"
+  ],
+  "HPT": [
+    "High Point",
+    "America/New_York"
+  ],
+  "HUT": [
+    "Hutchinson",
+    "America/Chicago"
+  ],
+  "IDP": [
+    "Independence",
+    "America/Chicago"
+  ],
+  "IND": [
+    "Indianapolis",
+    "America/New_York"
+  ],
+  "IRV": [
+    "Irvine",
+    "America/Los_Angeles"
+  ],
+  "JAN": [
+    "Jackson, MS",
+    "America/Chicago"
+  ],
+  "JAX": [
+    "Jacksonville",
+    "America/New_York"
+  ],
+  "JEF": [
+    "Jefferson City",
+    "America/Chicago"
+  ],
+  "JOL": [
+    "Joliet Gateway Center",
+    "America/Chicago"
+  ],
+  "JSP": [
+    "Jesup",
+    "America/New_York"
+  ],
+  "JXN": [
+    "Jackson, MI",
+    "America/New_York"
+  ],
+  "KAL": [
+    "Kalamazoo",
+    "America/New_York"
+  ],
+  "KAN": [
+    "Kannapolis",
+    "America/New_York"
+  ],
+  "KCY": [
+    "Kansas City",
+    "America/Chicago"
+  ],
+  "KEE": [
+    "Kewanee",
+    "America/Chicago"
+  ],
+  "KEL": [
+    "Kelso-Longview",
+    "America/Los_Angeles"
+  ],
+  "KFS": [
+    "Klamath Falls",
+    "America/Los_Angeles"
+  ],
+  "KIS": [
+    "Kissimmee",
+    "America/New_York"
+  ],
+  "KKI": [
+    "Kankakee",
+    "America/Chicago"
+  ],
+  "KNG": [
+    "Kingman",
+    "America/Phoenix"
+  ],
+  "KTR": [
+    "Kingstree",
+    "America/New_York"
+  ],
+  "KWD": [
+    "Kirkwood",
+    "America/Chicago"
+  ],
+  "LAF": [
+    "Lafayette, IN",
+    "America/New_York"
+  ],
+  "LAG": [
+    "La Grange",
+    "America/Chicago"
+  ],
+  "LAJ": [
+    "La Junta",
+    "America/Denver"
+  ],
+  "LAK": [
+    "Lakeland",
+    "America/New_York"
+  ],
+  "LAP": [
+    "La Plata",
+    "America/Chicago"
+  ],
+  "LAU": [
+    "Laurel, MS",
+    "America/Chicago"
+  ],
+  "LAX": [
+    "Los Angeles Union Station",
+    "America/Los_Angeles"
+  ],
+  "LCH": [
+    "Lake Charles",
+    "America/Chicago"
+  ],
+  "LCN": [
+    "Lincoln, IL",
+    "America/Chicago"
+  ],
+  "LDB": [
+    "Lordsburg",
+    "America/Denver"
+  ],
+  "LEE": [
+    "Lee’s Summit",
+    "America/Chicago"
+  ],
+  "LFT": [
+    "Lafayette, LA",
+    "America/Chicago"
+  ],
+  "LIB": [
+    "Libby",
+    "America/Denver"
+  ],
+  "LKL": [
+    "Lakeland",
+    "America/New_York"
+  ],
+  "LMR": [
+    "Lamar",
+    "America/Denver"
+  ],
+  "LMY": [
+    "Lamy",
+    "America/Denver"
+  ],
+  "LNK": [
+    "Lincoln, NE",
+    "America/Chicago"
+  ],
+  "LNS": [
+    "East Lansing",
+    "America/New_York"
+  ],
+  "LPE": [
+    "Lapeer",
+    "America/New_York"
+  ],
+  "LPS": [
+    "Lompoc-Surf",
+    "America/Los_Angeles"
+  ],
+  "LRC": [
+    "Lawrence, KS",
+    "America/Chicago"
+  ],
+  "LRK": [
+    "Little Rock Union Station",
+    "America/Chicago"
+  ],
+  "LSE": [
+    "La Crosse",
+    "America/Chicago"
+  ],
+  "LSV": [
+    "Las Vegas, NM",
+    "America/Denver"
+  ],
+  "LVW": [
+    "Longview",
+    "America/Chicago"
+  ],
+  "LWA": [
+    "Leavenworth",
+    "America/Los_Angeles"
+  ],
+  "MAC": [
+    "Macomb",
+    "America/Chicago"
+  ],
+  "MAL": [
+    "Malta",
+    "America/Denver"
+  ],
+  "MAT": [
+    "Mattoon",
+    "America/Chicago"
+  ],
+  "MAY": [
+    "Maysville",
+    "America/New_York"
+  ],
+  "MCB": [
+    "McComb",
+    "America/Chicago"
+  ],
+  "MCG": [
+    "McGregor",
+    "America/Chicago"
+  ],
+  "MCK": [
+    "McCook",
+    "America/Chicago"
+  ],
+  "MDT": [
+    "Mendota",
+    "America/Chicago"
+  ],
+  "MEI": [
+    "Meridian Union Station",
+    "America/Chicago"
+  ],
+  "MEM": [
+    "Memphis",
+    "America/Chicago"
+  ],
+  "MHL": [
+    "Marshall, TX",
+    "America/Chicago"
+  ],
+  "MIA": [
+    "Miami",
+    "America/New_York"
+  ],
+  "MIN": [
+    "Mineola, TX",
+    "America/Chicago"
+  ],
+  "MKA": [
+    "General Mitchell Intl. Airport",
+    "America/Chicago"
+  ],
+  "MKE": [
+    "Milwaukee",
+    "America/Chicago"
+  ],
+  "MKS": [
+    "Marks",
+    "America/Chicago"
+  ],
+  "MOE": [
+    "Mobile",
+    "America/New_York"
+  ],
+  "MOT": [
+    "Minot",
+    "America/Chicago"
+  ],
+  "MPK": [
+    "Moorpark",
+    "America/Los_Angeles"
+  ],
+  "MRC": [
+    "Maricopa",
+    "America/Phoenix"
+  ],
+  "MSP": [
+    "St. Paul-Minneapolis",
+    "America/Chicago"
+  ],
+  "MTP": [
+    "Mt. Pleasant",
+    "America/Chicago"
+  ],
+  "MTR": [
+    "Montréal Central Station",
+    "America/New_York"
+  ],
+  "MTZ": [
+    "Martinez",
+    "America/Los_Angeles"
+  ],
+  "MVN": [
+    "Malvern, AR",
+    "America/Chicago"
+  ],
+  "MVW": [
+    "Mount Vernon",
+    "America/Los_Angeles"
+  ],
+  "NBN": [
+    "Newbern-Dyersburg",
+    "America/Chicago"
+  ],
+  "NBU": [
+    "New Buffalo",
+    "America/New_York"
+  ],
+  "NDL": [
+    "Needles",
+    "America/Los_Angeles"
+  ],
+  "NEW": [
+    "Newton, KS",
+    "America/Chicago"
+  ],
+  "NFS": [
+    "Niagara Falls, ON",
+    "America/New_York"
+  ],
+  "NIB": [
+    "New Iberia",
+    "America/Chicago"
+  ],
+  "NLS": [
+    "Niles",
+    "America/New_York"
+  ],
+  "NOL": [
+    "New Orleans Union Passenger Terminal",
+    "America/Chicago"
+  ],
+  "NOR": [
+    "Norman",
+    "America/Chicago"
+  ],
+  "NPV": [
+    "Naperville",
+    "America/Chicago"
+  ],
+  "NRG": [
+    "Northridge",
+    "America/Los_Angeles"
+  ],
+  "OAC": [
+    "Oakland Coliseum/Airport",
+    "America/Los_Angeles"
+  ],
+  "OKC": [
+    "Oklahoma City",
+    "America/Chicago"
+  ],
+  "OKE": [
+    "Okeechobee",
+    "America/New_York"
+  ],
+  "OKJ": [
+    "Oakland Jack London Square",
+    "America/Los_Angeles"
+  ],
+  "OKL": [
+    "Oakville, ON",
+    "America/Toronto"
+  ],
+  "OLT": [
+    "San Diego Old Town Transportation Center",
+    "America/Los_Angeles"
+  ],
+  "OLW": [
+    "Olympia-Lacey",
+    "America/Los_Angeles"
+  ],
+  "OMA": [
+    "Omaha",
+    "America/Chicago"
+  ],
+  "ONA": [
+    "Ontario, CA",
+    "America/Los_Angeles"
+  ],
+  "ORC": [
+    "Oregon City",
+    "America/Los_Angeles"
+  ],
+  "ORL": [
+    "Orlando",
+    "America/New_York"
+  ],
+  "OSC": [
+    "Osceola",
+    "America/Chicago"
+  ],
+  "OSD": [
+    "Oceanside, CA",
+    "America/Los_Angeles"
+  ],
+  "OTM": [
+    "Ottumwa",
+    "America/Chicago"
+  ],
+  "OXN": [
+    "Oxnard",
+    "America/Los_Angeles"
+  ],
+  "PAG": [
+    "Pascagoula",
+    "America/New_York"
+  ],
+  "PAK": [
+    "Palatka",
+    "America/New_York"
+  ],
+  "PBF": [
+    "Poplar Bluff",
+    "America/Chicago"
+  ],
+  "PCT": [
+    "Princeton, IL",
+    "America/Chicago"
+  ],
+  "PDX": [
+    "Portland, OR",
+    "America/Los_Angeles"
+  ],
+  "PIC": [
+    "Picayune",
+    "America/Chicago"
+  ],
+  "PLO": [
+    "Plano",
+    "America/Chicago"
+  ],
+  "PNT": [
+    "Pontiac, MI",
+    "America/New_York"
+  ],
+  "POG": [
+    "Portage",
+    "America/Chicago"
+  ],
+  "PON": [
+    "Pontiac, IL",
+    "America/Chicago"
+  ],
+  "POS": [
+    "Pomona",
+    "America/Los_Angeles"
+  ],
+  "PRB": [
+    "Paso Robles",
+    "America/Los_Angeles"
+  ],
+  "PRO": [
+    "Provo",
+    "America/Denver"
+  ],
+  "PSC": [
+    "Pasco",
+    "America/Los_Angeles"
+  ],
+  "PSN": [
+    "Palm Springs",
+    "America/Los_Angeles"
+  ],
+  "PTH": [
+    "Port Huron",
+    "America/New_York"
+  ],
+  "PUR": [
+    "Purcell",
+    "America/Chicago"
+  ],
+  "PVL": [
+    "Pauls Valley",
+    "America/Chicago"
+  ],
+  "QCY": [
+    "Quincy",
+    "America/Chicago"
+  ],
+  "RAT": [
+    "Raton",
+    "America/Denver"
+  ],
+  "RDD": [
+    "Redding, CA",
+    "America/Los_Angeles"
+  ],
+  "RDW": [
+    "Red Wing",
+    "America/Chicago"
+  ],
+  "REN": [
+    "Rensselaer",
+    "America/Chicago"
+  ],
+  "RGH": [
+    "Raleigh Union Station",
+    "America/New_York"
+  ],
+  "RIC": [
+    "Richmond, CA",
+    "America/Los_Angeles"
+  ],
+  "RIV": [
+    "Riverside, CA",
+    "America/Los_Angeles"
+  ],
+  "RLN": [
+    "Rocklin",
+    "America/Los_Angeles"
+  ],
+  "RMT": [
+    "Rocky Mount",
+    "America/New_York"
+  ],
+  "RNO": [
+    "Reno",
+    "America/Los_Angeles"
+  ],
+  "ROY": [
+    "Royal Oak",
+    "America/New_York"
+  ],
+  "RSV": [
+    "Roseville",
+    "America/Los_Angeles"
+  ],
+  "RTL": [
+    "Rantoul",
+    "America/Chicago"
+  ],
+  "RUG": [
+    "Rugby",
+    "America/Chicago"
+  ],
+  "SAC": [
+    "Sacramento",
+    "America/Los_Angeles"
+  ],
+  "SAL": [
+    "Salisbury, NC",
+    "America/New_York"
+  ],
+  "SAN": [
+    "San Diego",
+    "America/Los_Angeles"
+  ],
+  "SAS": [
+    "San Antonio",
+    "America/Chicago"
+  ],
+  "SAV": [
+    "Savannah",
+    "America/New_York"
+  ],
+  "SBA": [
+    "Santa Barbara",
+    "America/Los_Angeles"
+  ],
+  "SBG": [
+    "Sebring",
+    "America/New_York"
+  ],
+  "SBY": [
+    "Shelby",
+    "America/Denver"
+  ],
+  "SCA": [
+    "St. Catharines, ON",
+    "America/Toronto"
+  ],
+  "SCC": [
+    "Santa Clara",
+    "America/Los_Angeles"
+  ],
+  "SCD": [
+    "St. Cloud",
+    "America/Chicago"
+  ],
+  "SCH": [
+    "Schriever",
+    "America/Chicago"
+  ],
+  "SDL": [
+    "Slidell",
+    "America/Chicago"
+  ],
+  "SEA": [
+    "Seattle King Street Station",
+    "America/Los_Angeles"
+  ],
+  "SED": [
+    "Sedalia",
+    "America/Chicago"
+  ],
+  "SFA": [
+    "Sanford, FL",
+    "America/New_York"
+  ],
+  "SIM": [
+    "Simi Valley",
+    "America/Los_Angeles"
+  ],
+  "SJC": [
+    "San Jose Diridon",
+    "America/Los_Angeles"
+  ],
+  "SJM": [
+    "St. Joseph-Benton Harbor",
+    "America/New_York"
+  ],
+  "SKY": [
+    "Sandusky",
+    "America/New_York"
+  ],
+  "SLC": [
+    "Salt Lake City",
+    "America/Denver"
+  ],
+  "SLM": [
+    "Salem, OR",
+    "America/Los_Angeles"
+  ],
+  "SLO": [
+    "San Luis Obispo",
+    "America/Los_Angeles"
+  ],
+  "SLQ": [
+    "Saint-Lambert, QC",
+    "America/New_York"
+  ],
+  "SMC": [
+    "San Marcos",
+    "America/Chicago"
+  ],
+  "SMT": [
+    "Summit, IL",
+    "America/Chicago"
+  ],
+  "SNA": [
+    "Santa Ana",
+    "America/Los_Angeles"
+  ],
+  "SNB": [
+    "San Bernardino",
+    "America/Los_Angeles"
+  ],
+  "SNC": [
+    "San Juan Capistrano",
+    "America/Los_Angeles"
+  ],
+  "SND": [
+    "Sanderson",
+    "America/Chicago"
+  ],
+  "SNP": [
+    "San Clemente Pier",
+    "America/Los_Angeles"
+  ],
+  "SNS": [
+    "Salinas",
+    "America/Los_Angeles"
+  ],
+  "SOB": [
+    "South Bend",
+    "America/New_York"
+  ],
+  "SOL": [
+    "Solana Beach",
+    "America/Los_Angeles"
+  ],
+  "SOP": [
+    "Southern Pines",
+    "America/New_York"
+  ],
+  "SPB": [
+    "Spartanburg",
+    "America/New_York"
+  ],
+  "SPI": [
+    "Springfield, IL",
+    "America/Chicago"
+  ],
+  "SPK": [
+    "Spokane",
+    "America/Los_Angeles"
+  ],
+  "SPL": [
+    "Staples",
+    "America/Chicago"
+  ],
+  "SPM": [
+    "South Portsmouth",
+    "America/New_York"
+  ],
+  "SPT": [
+    "Sandpoint",
+    "America/Los_Angeles"
+  ],
+  "SSM": [
+    "Selma",
+    "America/New_York"
+  ],
+  "STL": [
+    "St. Louis",
+    "America/Chicago"
+  ],
+  "STN": [
+    "Stanley",
+    "America/Chicago"
+  ],
+  "STW": [
+    "Stanwood",
+    "America/Los_Angeles"
+  ],
+  "SUI": [
+    "Suisun-Fairfield",
+    "America/Los_Angeles"
+  ],
+  "SVT": [
+    "Sturtevant",
+    "America/Chicago"
+  ],
+  "TAC": [
+    "Tacoma",
+    "America/Los_Angeles"
+  ],
+  "TAY": [
+    "Taylor",
+    "America/Chicago"
+  ],
+  "TCA": [
+    "Toccoa",
+    "America/New_York"
+  ],
+  "TCL": [
+    "Tuscaloosa",
+    "America/Chicago"
+  ],
+  "TOH": [
+    "Tomah",
+    "America/Chicago"
+  ],
+  "TOL": [
+    "Toledo",
+    "America/New_York"
+  ],
+  "TOP": [
+    "Topeka",
+    "America/Chicago"
+  ],
+  "TPA": [
+    "Tampa",
+    "America/New_York"
+  ],
+  "TPL": [
+    "Temple",
+    "America/Chicago"
+  ],
+  "TRI": [
+    "Trinidad",
+    "America/Denver"
+  ],
+  "TRM": [
+    "Troy",
+    "America/New_York"
+  ],
+  "TRU": [
+    "Truckee",
+    "America/Los_Angeles"
+  ],
+  "TUK": [
+    "Tukwila",
+    "America/Los_Angeles"
+  ],
+  "TUS": [
+    "Tucson",
+    "America/Phoenix"
+  ],
+  "TWO": [
+    "Toronto Union Station",
+    "America/New_York"
+  ],
+  "TXA": [
+    "Texarkana",
+    "America/Chicago"
+  ],
+  "VAC": [
+    "Vancouver, BC",
+    "America/Vancouver"
+  ],
+  "VAN": [
+    "Vancouver, WA",
+    "America/Los_Angeles"
+  ],
+  "VEC": [
+    "Ventura",
+    "America/Los_Angeles"
+  ],
+  "VNC": [
+    "Van Nuys",
+    "America/Los_Angeles"
+  ],
+  "VRV": [
+    "Victorville",
+    "America/Los_Angeles"
+  ],
+  "WAH": [
+    "Washington, MO",
+    "America/Chicago"
+  ],
+  "WAR": [
+    "Warrensburg",
+    "America/Chicago"
+  ],
+  "WDL": [
+    "Wisconsin Dells",
+    "America/Chicago"
+  ],
+  "WEN": [
+    "Wenatchee",
+    "America/Los_Angeles"
+  ],
+  "WFH": [
+    "Whitefish",
+    "America/Denver"
+  ],
+  "WGL": [
+    "West Glacier",
+    "America/Denver"
+  ],
+  "WIH": [
+    "Wishram",
+    "America/Los_Angeles"
+  ],
+  "WIN": [
+    "Winona",
+    "America/Chicago"
+  ],
+  "WIP": [
+    "Winter Park/Fraser",
+    "America/Denver"
+  ],
+  "WLN": [
+    "Wilson",
+    "America/New_York"
+  ],
+  "WLO": [
+    "Winslow",
+    "America/Phoenix"
+  ],
+  "WNN": [
+    "Winnemucca",
+    "America/Los_Angeles"
+  ],
+  "WNR": [
+    "Walnut Ridge",
+    "America/Chicago"
+  ],
+  "WPB": [
+    "West Palm Beach",
+    "America/New_York"
+  ],
+  "WPK": [
+    "Winter Park, FL",
+    "America/New_York"
+  ],
+  "WPR": [
+    "Winter Park Ski Resort",
+    "America/Denver"
+  ],
+  "WPT": [
+    "Wolf Point",
+    "America/Denver"
+  ],
+  "WTH": [
+    "Winter Haven",
+    "America/New_York"
+  ],
+  "WTI": [
+    "Waterloo",
+    "America/New_York"
+  ],
+  "WTN": [
+    "Williston",
+    "America/Chicago"
+  ],
+  "YAZ": [
+    "Yazoo City",
+    "America/Chicago"
+  ],
+  "YEM": [
+    "Yemassee",
+    "America/New_York"
+  ],
+  "YUM": [
+    "Yuma",
+    "America/Phoenix"
+  ]
+}

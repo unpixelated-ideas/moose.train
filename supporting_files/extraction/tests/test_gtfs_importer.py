@@ -349,6 +349,13 @@ class GtfsImporterTests(unittest.TestCase):
             self.assertIn("amtrak:88", route_uids)
             self.assertIn("other:88", route_uids)
 
+    def test_shore_line_east_distinguishes_new_haven_stops(self):
+        from gtfs_importer import canonical_stop_name
+        config = next(c for c in default_feed_configs() if c.feed_id == "sle")
+        for code in ("NHV", "STS"):
+            name = canonical_stop_name(config, "New Haven", code)
+            self.assertEqual(station_id_for(name), code)
+
     def test_shared_amtrak_source_keeps_sle_and_amtrak_products_separate(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -450,6 +457,27 @@ class GtfsImporterTests(unittest.TestCase):
             write_gtfs_zip(root, "dup", "dup.zip", files)
             result = import_feed(root, GtfsFeedConfig("dup", "Dup Rail", "https://example.com/dup.zip", zip_filename="dup.zip"), station_id_for, download=False)
             self.assertTrue(any("Duplicate route_id" in warning for warning in result.warnings))
+
+
+class SystemDownloadTests(unittest.TestCase):
+    def test_system_download_rejects_html_and_preserves_previous_archive(self):
+        from unittest.mock import patch
+        from gtfs_importer import download_zip
+
+        def blocked(args, **kwargs):
+            self.assertTrue(kwargs["check"])
+            self.assertNotIn("--insecure", args)
+            self.assertEqual(args[args.index("--proto-redir") + 1], "=https")
+            Path(args[args.index("--output") + 1]).write_bytes(b"<html>Forbidden</html>")
+
+        with TemporaryDirectory() as folder, patch("gtfs_importer.shutil.which", return_value="/usr/bin/curl"), \
+                patch("gtfs_importer.subprocess.run", side_effect=blocked):
+            archive = Path(folder) / "feed.zip"
+            archive.write_bytes(b"previous")
+            with self.assertRaisesRegex(ValueError, "Invalid GTFS zip"):
+                download_zip("https://example.org/feed.zip", archive, system_https=True)
+            self.assertEqual(archive.read_bytes(), b"previous")
+            self.assertEqual(list(Path(folder).iterdir()), [archive])
 
 
 if __name__ == "__main__":

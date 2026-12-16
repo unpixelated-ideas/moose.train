@@ -4,6 +4,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const crypto = require('node:crypto');
 const zlib = require('node:zlib');
+const {packSchedule,unpackSchedule} = require('./pack_schedule');
 const root = path.resolve(__dirname, '../..');
 const htmlPath = path.join(root, 'index.html');
 const html = fs.readFileSync(htmlPath, 'utf8');
@@ -13,7 +14,9 @@ const duplicateRailroads = JSON.parse(fs.readFileSync(
 function updateStationQualifiers(page) {
   const declaration = /const duplicateStationRailroads = \{[^}]*\};/;
   if (!declaration.test(page)) throw new Error('Missing embedded station qualifier declaration');
-  return page.replace(declaration, `const duplicateStationRailroads = ${JSON.stringify(duplicateRailroads)};`);
+  const decoder = /\/\/ BEGIN compact decoder[\s\S]*?\/\/ END compact decoder/;
+  if (!decoder.test(page)) throw Error('Missing compact decoder');
+  return page.replace(decoder, () => '// BEGIN compact decoder\n'+unpackSchedule.toString()+'\n// END compact decoder').replace(declaration, `const duplicateStationRailroads = ${JSON.stringify(duplicateRailroads)};`);
 }
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>')).replace('    init();', '');
 const context = vm.createContext({ document: { getElementById: () => ({}), querySelector() {} }, window: {}, console });
@@ -59,10 +62,24 @@ const payload = {
 const json = Buffer.from(JSON.stringify(payload));
 const compressed = zlib.gzipSync(json, { level: 9 });
 const version = crypto.createHash('sha256').update(json).digest('hex').slice(0, 16);
+const mobile = packSchedule(prepared, version);
+const mobileJson = Buffer.from(JSON.stringify(mobile));
+const mobileGzip = zlib.gzipSync(mobileJson, {level:9});
+const restored = unpackSchedule(JSON.parse(mobileJson));
+if (JSON.stringify(restored)!==JSON.stringify(prepared)) throw Error('Compact schedule round-trip mismatch');
+// Keep pre-load suggestions consistent with the current Amtrak archive.
+const seasonalDowneaster = prepared.metadata.some(row => row.station_id === 'ORB')
+  ? [{id:'ORB',name:'Old Orchard Beach'}] : [];
+const stanford = prepared.metadata.some(row => row.station_id === 'CAL_STANFORD')
+  ? [{id:'CAL_STANFORD',name:'Stanford Stadium'}] : [];
 const updatedHtml = updateStationQualifiers(html)
+  .replace(/\.\.\.\[.*\], \/\/ Stanford event stops/, `...${JSON.stringify(stanford)}, // Stanford event stops`)
+  .replace(/\.\.\.\[.*\], \/\/ Seasonal Downeaster stops/, `...${JSON.stringify(seasonalDowneaster)}, // Seasonal Downeaster stops`)
   .replace(/const SEARCH_SCHEDULE_VERSION = "[^"]*";/, `const SEARCH_SCHEDULE_VERSION = "${version}";`);
 const outputs = [
   [htmlPath, Buffer.from(updatedHtml)],
+  [path.join(root, 'supporting_files/assets/schedule/compact/search.json.gz'), mobileGzip],
+  [path.join(root, 'supporting_files/assets/schedule/version.txt'), Buffer.from(version)],
   [path.join(root, 'supporting_files/assets/schedule/search.json'), json],
   [path.join(root, 'supporting_files/assets/schedule/search.json.gz'), compressed],
 ];
@@ -76,14 +93,16 @@ function normalizeEmbeddedSchedule(contents) {
 }
 if (fs.existsSync(boardPath)) {
   const stationTrips = prepared.trips.filter(trip => trip.stops.some(stop => stop.id === 'OSB'));
-  const embedded = JSON.stringify(stationTrips).replace(/</g, '\\u003c');
-  const board = updateStationQualifiers(fs.readFileSync(boardPath, 'utf8')).replace(
+  const embedded = JSON.stringify(packSchedule({trips:stationTrips,metadata:[]},version)).replace(/</g, '\\u003c');
+  const board = updateStationQualifiers(fs.readFileSync(boardPath, 'utf8'))
+    .replace(/const EMBEDDED_VERSION='[a-f0-9]+';/, `const EMBEDDED_VERSION='${version}';`)
+    .replace(
     /(<script id="station-schedule" type="application\/json">)[\s\S]*?(<\/script>)/,
     (_match, open, close) => open + embedded + close,
   );
   const completeBoard = board.replace(
     /(<script id="all-stations-schedule" type="application\/octet-stream">)[\s\S]*?(<\/script>)/,
-    (_match, open, close) => open + compressed.toString('base64') + close,
+    (_match, open, close) => open + mobileGzip.toString('base64') + close,
   );
   outputs.push([boardPath, Buffer.from(completeBoard)]);
 }
@@ -96,7 +115,7 @@ for (const [file, contents] of outputs) {
     const existing = fs.existsSync(file) ? fs.readFileSync(file) : null;
     // gzip byte streams can differ across zlib versions; their content must match.
     const matches = existing && (file.endsWith('.gz')
-      ? zlib.gunzipSync(existing).equals(json)
+      ? zlib.gunzipSync(existing).equals(zlib.gunzipSync(contents))
       : file === boardPath
         ? normalizeEmbeddedSchedule(existing) === normalizeEmbeddedSchedule(contents)
         : existing.equals(contents));
@@ -108,4 +127,4 @@ for (const [file, contents] of outputs) {
     fs.writeFileSync(file, contents);
   }
 }
-console.log(JSON.stringify({ trips: prepared.trips.length, csvBytes: Buffer.byteLength(csv), jsonBytes: json.length, gzipBytes: compressed.length, preparationMs: Math.round(performance.now() - started), version }));
+console.log(JSON.stringify({ trips: prepared.trips.length, csvBytes: Buffer.byteLength(csv), jsonBytes: json.length, gzipBytes: compressed.length, compactBytes: mobileGzip.length, preparationMs: Math.round(performance.now() - started), version }));

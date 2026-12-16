@@ -253,8 +253,12 @@
   </style>
   <link rel="stylesheet" href="supporting_files/assets/locales/languages.css">
   <script src="supporting_files/assets/locales/languages.js"></script>
-  <script src="supporting_files/assets/locales/jje.js"></script>
+  <script src="supporting_files/assets/locales/jje.js?v=08d58b7ef0fc693b"></script>
   <script src="supporting_files/assets/locales/ga.js"></script>
+  <script src="supporting_files/assets/locales/fr.js"></script>
+  <script src="supporting_files/assets/locales/zh.js?v=e82728cf9ec1a1ed"></script>
+  <link rel="stylesheet" href="supporting_files/assets/footer.css">
+  <script src="supporting_files/assets/footer.js"></script>
 </head>
 <body>
   <main>
@@ -314,6 +318,7 @@
       <p class="disclaimer"><small><em data-i18n="aboutDisclaimer"></em></small></p>
     </article>
     <p id="load-error" role="status" hidden></p>
+    <footer class="site-footer"></footer>
   </main>
 
   <script>
@@ -348,6 +353,8 @@
           ko: "소개 페이지를 불러올 수 없습니다.",
           jje: MooseJeju.pages.aboutError,
           ga: MooseIrish.pages.aboutError,
+          fr: MooseFrench.pages.aboutError,
+          zh: MooseChinese.pages.aboutError,
         };
         els.loadError.textContent = messages[initialLanguage];
         els.loadError.hidden = false;
@@ -399,8 +406,9 @@
     }
 
     function setLanguage(language) {
-      const copy = { jje: MooseJeju.search, ga: MooseIrish.search }[language] || translations[language];
+      const copy = { jje: MooseJeju.search, ga: MooseIrish.search, fr: MooseFrench.search, zh: MooseChinese.search }[language] || translations[language];
       MooseLocale.apply(language, els.language);
+      renderSiteFooter(language);
       document.title = copy.aboutTitle;
       for (const element of document.querySelectorAll("[data-i18n]")) {
         element.textContent = copy[element.dataset.i18n];

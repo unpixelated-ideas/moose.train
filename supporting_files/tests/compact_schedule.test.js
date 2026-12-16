@@ -7,7 +7,7 @@ const root = path.resolve(__dirname, '../..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const script = html.slice(html.lastIndexOf('<script>') + 8, html.lastIndexOf('</script>')).replace('    init();', '');
 const json = fs.readFileSync(path.join(root, 'supporting_files/assets/schedule/search.json'));
-const gzip = fs.readFileSync(path.join(root, 'supporting_files/assets/schedule/search.json.gz'));
+const gzip = fs.readFileSync(path.join(root, 'supporting_files/assets/schedule/compact/search.json.gz'));
 const tinyCsv = 'agency,service_name,route_name,train_number,direction,station_id,station_name,station_sequence,arrival_time,departure_time\nTest,Test,Test,1,North,A,A,1,10:00,10:00\nTest,Test,Test,1,North,B,B,2,11:00,11:00\n';
 function environment({ decompression = true, brokenGzip = false, brokenJson = false, offline = false, compressedCsv = false } = {}) {
   const requests = [];
@@ -40,7 +40,7 @@ function environment({ decompression = true, brokenGzip = false, brokenJson = fa
   assert.equal(background, foreground, 'Search shares the in-flight preload');
   assert(await foreground);
   assert.equal(normal.requests.length, 1);
-  assert.match(normal.requests[0], /search\.json\.gz\?v=[0-9a-f]{16}$/);
+  assert.match(normal.requests[0], /compact\/search\.json\.gz\?v=[0-9a-f]{16}$/);
   assert(normal.run('trips.length') > 0);
   await normal.events[0][1]();
   assert.equal(normal.requests.length, 1, 'Loaded searches do not fetch again');

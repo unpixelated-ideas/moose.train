@@ -2,6 +2,7 @@
 from pathlib import Path
 import shutil
 import gzip
+import csv
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -16,8 +17,20 @@ def main(output=None):
     if compressed.exists():
         with gzip.open(compressed, "rb") as source, (output / "moose_train_schedule.csv").open("wb") as target:
             shutil.copyfileobj(source, target)
-    for relative in ("supporting_files/assets", "supporting_files/extraction/source_csvs"):
-        shutil.copytree(ROOT / relative, output / relative)
+    assets = "supporting_files/assets"
+    shutil.copytree(ROOT / assets, output / assets)
+    # Archive historical exports in the repository, publishing the linked snapshot only.
+    exports = Path("supporting_files/extraction/source_csvs")
+    metadata = ROOT / exports.parent / "gtfs_import_metadata.csv"
+    if metadata.exists():
+        (output / exports).mkdir(parents=True)
+        with metadata.open() as handle:
+            for row in csv.DictReader(handle):
+                suffix = ".csv.gz" if row["feed_id"] == "mnr" else ".csv"
+                filename = Path(row["source_name"]).with_suffix(suffix).name
+                shutil.copy2(ROOT / exports / filename, output / exports / filename)
+    else:
+        shutil.copytree(ROOT / exports, output / exports)
 
 
 if __name__ == "__main__":
