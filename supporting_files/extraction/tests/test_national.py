@@ -1,6 +1,6 @@
 import unittest
 
-from gtfs_importer import default_feed_configs, pacific_calls
+from gtfs_importer import default_feed_configs, maple_leaf_calls, pacific_calls
 
 
 class NationalRailTests(unittest.TestCase):
@@ -25,3 +25,29 @@ class NationalRailTests(unittest.TestCase):
             result = pacific_calls(tables, [dict(trip_id="a", trip_short_name="517")], calls)
             self.assertEqual([r["departure_time"] for r in result],
                              ["10:25:00", "17:30:00", "18:09:00", "18:35:00"])
+
+    def test_maple_leaf_split_calendar(self):
+        trips = [dict(trip_id=key, trip_short_name="64", service_id=key)
+                 for key in ("winter", "spring")]
+        calls = [dict(trip_id=t["trip_id"], stop_id="TWO", arrival_time="8:20:00")
+                 for t in trips]
+        tables = {
+            "routes.txt": [dict(route_id="v", agency_id="157", route_long_name="Maple Leaf")],
+            "trips.txt": [dict(route_id="v", trip_id="via", service_id="both", trip_short_name="7097")],
+            "stop_times.txt": [dict(trip_id="via", stop_id="OKL", arrival_time="8:45:00")],
+            "calendar.txt": [
+                dict(service_id=key, start_date=start, end_date=end, sunday="1", monday="1")
+                for key, start, end in [("winter", "20270103", "20270103"),
+                                        ("spring", "20270104", "20270104"),
+                                        ("both", "20270103", "20270104")]],
+            "calendar_dates.txt": [],
+        }
+        result = maple_leaf_calls(tables, trips, calls)
+        for key in ("winter", "spring"):
+            stops = [r for r in result if r["trip_id"] == key]
+            self.assertEqual([r["stop_id"] for r in stops], ["TWO", "OKL"])
+            self.assertEqual(stops[0]["pickup_type"], "0")
+
+        tables["calendar_dates.txt"].append(dict(service_id="both", date="20270104", exception_type="2"))
+        with self.assertRaisesRegex(ValueError, "spring.*7097"):
+            maple_leaf_calls(tables, trips, calls)

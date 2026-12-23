@@ -3,11 +3,15 @@ import csv
 import gzip
 import io
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root / "extraction"))
+from gtfs_importer import service_dates
+
 archive = ZipFile(root / "source_gtfs/amtrak_official/GTFS.zip")
 national = json.loads((root / "reference/amtrak_national.json").read_text())
 
@@ -28,10 +32,8 @@ def unpack(keys, values):
 rail = {r["route_id"]: r for r in rows("routes") if r["route_type"] == "2"}
 trains = {r["trip_id"]: r for r in rows("trips") if r["route_id"] in rail}
 expected = defaultdict(list)
-partners = {}
-for key, train in trains.items():
-    if rail[train["route_id"]]["agency_id"] == "51":
-        partners[train["service_id"], train["trip_short_name"]] = key
+dates = service_dates(rows("calendar"), rows("calendar_dates") if "calendar_dates.txt" in archive.namelist() else [], [])
+via_calls = defaultdict(list)
 for row in rows("stop_times"):
     key = row["trip_id"]
     if key not in trains or row["stop_id"] == "CBN":
@@ -39,13 +41,32 @@ for row in rows("stop_times"):
     train = trains[key]
     agency = rail[train["route_id"]]["agency_id"]
     if agency == "157" and row["stop_id"] in {"AST", "SCA", "OKL", "GMS"}:
-        key = partners[train["service_id"], {"7097": "64", "7098": "63"}[train["trip_short_name"]]]
+        via_calls[key].append(row)
+        continue
     elif agency != "51":
         continue
     if row["stop_id"] == "TWO":
         north = train["trip_short_name"] == "63"
         row.update(pickup_type=str(int(north)), drop_off_type=str(int(not north)))
     expected[key].append(row)
+
+# Independently check that Amtrak trips partition each VIA timetable.
+for via_id, extra in via_calls.items():
+    via = trains[via_id]
+    number = {"7097": "64", "7098": "63"}[via["trip_short_name"]]
+    operating = dates[via["service_id"]]
+    covered = set()
+    for key, calls in expected.items():
+        train = trains[key]
+        if train["trip_short_name"] != number or not any(c["stop_id"] == "TWO" for c in calls):
+            continue
+        days = dates[train["service_id"]]
+        if days.isdisjoint(operating):
+            continue
+        assert days <= operating and days.isdisjoint(covered), ("Invalid Maple Leaf overlap", key, via_id)
+        covered.update(days)
+        calls.extend(dict(row) for row in extra)
+    assert covered == operating, ("Uncovered VIA dates", via_id, sorted(operating - covered)[:5])
 
 # The Cascades timetable lists 8:25 and 17:55 BC departures and
 # 13:30 and 23:00 arrivals in winter. Verify those calls independently.

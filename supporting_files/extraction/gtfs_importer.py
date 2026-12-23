@@ -773,22 +773,27 @@ def maple_leaf_calls(tables, trips, stop_times):
     """Join VIA's Ontario calls only on matching through trains and service dates."""
     routes = {r["route_id"] for r in tables["routes.txt"]
               if r.get("agency_id") == "157" and r.get("route_long_name") == "Maple Leaf"}
-    via = {(r["service_id"], r.get("trip_short_name")): r["trip_id"]
-           for r in tables["trips.txt"] if r["route_id"] in routes}
+    via = [r for r in tables["trips.txt"] if r["route_id"] in routes]
     if not via:
         return stop_times
+    dates = service_dates(tables["calendar.txt"], tables["calendar_dates.txt"], [])
     result = list(stop_times)
     for trip in trips:
         number = trip.get("trip_short_name")
         partner = {"63": "7098", "64": "7097"}.get(number)
         if not partner:
             continue
-        other = via.get((trip["service_id"], partner))
-        if not other:
-            continue
+        # One VIA calendar can span several seasonal Amtrak timetables.
+        days = dates.get(trip["service_id"], set())
+        matches = [r["trip_id"] for r in via if r.get("trip_short_name") == partner
+                   and days and days <= dates.get(r["service_id"], set())]
         own = [r for r in result if r["trip_id"] == trip["trip_id"]]
         if not any(r["stop_id"] == "TWO" for r in own):
             continue
+        if len(matches) != 1:
+            raise ValueError(f"Maple Leaf {number} service {trip['service_id']} needs one VIA "
+                             f"{partner} trip covering all operating dates, found {matches}")
+        other = matches[0]
         extra = [dict(r, trip_id=trip["trip_id"]) for r in tables["stop_times.txt"]
                  if r["trip_id"] == other and r["stop_id"] in {"SCA", "GMS", "AST", "OKL"}]
         if not extra:
@@ -1140,6 +1145,11 @@ def derive_stop_event_rows(config, routes, trips, stop_times, stops_by_id, servi
 
 
 def summarize_services(calendars: list[dict[str, str]], calendar_dates: list[dict[str, str]], warnings: list[str]) -> dict[str, dict[str, str]]:
+    return {key: summarize_date_set(days)
+            for key, days in service_dates(calendars, calendar_dates, warnings).items()}
+
+
+def service_dates(calendars, calendar_dates, warnings):
     by_service = {row["service_id"]: row for row in calendars}
     exceptions: dict[str, dict[str, set[dt.date]]] = {}
     for row in calendar_dates:
@@ -1168,7 +1178,7 @@ def summarize_services(calendars: list[dict[str, str]], calendar_dates: list[dic
         if not dates:
             warnings.append(f"Service has no active dates: {service_id}")
             continue
-        summaries[service_id] = summarize_date_set(dates)
+        summaries[service_id] = dates
     return summaries
 
 
