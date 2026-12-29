@@ -3,11 +3,16 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import email.utils
+import http.client
 import json
 import re
 import shutil
+import socket
 import subprocess
 import tempfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 from dataclasses import dataclass, field
@@ -656,6 +661,58 @@ def import_feed(root: Path, config: GtfsFeedConfig, station_id_for: Callable[[st
     return GtfsImportResult(config.feed_id, source_name, rows, normalized, metadata, warnings, errors)
 
 
+DOWNLOAD_RETRY_DELAYS = (10, 30, 60, 120)
+RETRYABLE_HTTP_STATUS = {408, 429, 500, 502, 503, 504}
+
+
+def retry_after_seconds(header: str | None) -> float:
+    """Accept either form of HTTP Retry-After; ignore malformed values."""
+    if not header:
+        return 0
+    try:
+        if header.strip().isdigit():
+            return int(header)
+        retry_at = email.utils.parsedate_to_datetime(header)
+        return max(0, (retry_at - dt.datetime.now(dt.timezone.utc)).total_seconds())
+    except (ValueError, TypeError, OverflowError):
+        return 0
+
+
+def download_with_retries(url: str, path: Path) -> None:
+    """Retry temporary transport failures, but never accept an unverified archive."""
+    attempts = len(DOWNLOAD_RETRY_DELAYS) + 1
+    for attempt in range(attempts):
+        retry_after = 0
+        try:
+            # Reopening in wb discards any partial bytes from a previous attempt.
+            with urllib.request.urlopen(url, timeout=45) as response, path.open("wb") as output:
+                shutil.copyfileobj(response, output)
+            return
+        except urllib.error.HTTPError as error:
+            retry_after = retry_after_seconds(error.headers.get("Retry-After") if error.headers else None)
+            error.close()
+            # Do not retry permanent errors, or ignore a longer server-requested wait.
+            if error.code not in RETRYABLE_HTTP_STATUS or attempt == attempts - 1 or retry_after > max(DOWNLOAD_RETRY_DELAYS):
+                raise
+            reason = f"HTTP {error.code}"
+        except urllib.error.URLError as error:
+            cause = error.reason
+            transient = isinstance(cause, (TimeoutError, ConnectionError)) or (
+                isinstance(cause, socket.gaierror) and cause.errno == socket.EAI_AGAIN
+            )
+            if not transient or attempt == attempts - 1:
+                raise
+            reason = str(cause)
+        except (TimeoutError, ConnectionError, http.client.IncompleteRead) as error:
+            if attempt == attempts - 1:
+                raise
+            reason = str(error)
+        delay = max(DOWNLOAD_RETRY_DELAYS[attempt], retry_after)
+        print(f"GTFS download {url}: {reason}; retrying in {delay:g}s "
+              f"(attempt {attempt + 2}/{attempts})", flush=True)
+        time.sleep(delay)
+
+
 def download_zip(url: str, path: Path, *, system_https: bool = False) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
@@ -672,7 +729,7 @@ def download_zip(url: str, path: Path, *, system_https: bool = False) -> None:
                 "--output", str(tmp_path), url,
             ], check=True, timeout=200)
         else:
-            urllib.request.urlretrieve(url, tmp_path)
+            download_with_retries(url, tmp_path)
         validate_zip(tmp_path)
         tmp_path.replace(path)
     finally:
