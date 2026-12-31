@@ -80,3 +80,18 @@ p[lang="jje"] {
 }
 
 html[lang="jje"] .topbar { position: relative; }
+
+dialog.feedback-notice {
+  width: min(26rem, 90vw);
+  padding: 0;
+  border: 0;
+  border-radius: .65rem;
+}
+.feedback-notice::backdrop { background: rgb(0 0 0 / 40%); }
+.feedback-notice a {
+  display: inline-block;
+  margin-top: .75rem;
+  color: inherit;
+  font-weight: bold;
+  text-decoration: underline;
+}

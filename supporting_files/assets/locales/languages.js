@@ -82,6 +82,42 @@ const MooseLocale = (() => {
     }
   }
 
+  const koreanForm = "https://forms.gle/2WYTgVM5DCpJNYMt7";
+  const feedbackForms = {
+    ga: "https://forms.gle/csEwmNP8jn5o3Uzw6",
+    fr: "https://forms.gle/8EgqruBkcVCUDQuS7",
+    zh: "https://forms.gle/GvHUAjCuaSG75phU8",
+    jje: koreanForm,
+  };
+
+  function configureFeedback(link, language, fallbackUrl) {
+    link.href = feedbackForms[language] || fallbackUrl;
+    link.onclick = language === "jje" ? showFeedbackNotice : null;
+  }
+
+  function showFeedbackNotice(event) {
+    event.preventDefault();
+    const dialog = document.createElement("dialog");
+    dialog.className = "feedback-notice";
+    dialog.setAttribute("aria-label", "한국어 피드백 양식 안내");
+    dialog.setAttribute("aria-describedby", "feedback-jje feedback-ko");
+    dialog.innerHTML = `<div class="historical-hangul-notice">
+      <div>
+        <p id="feedback-jje" lang="jje"><strong>제주어</strong><br>Google 설문지에선 제주어를 지원ᄒᆞ지 아니ᄒᆞ난 한국어 피드백 양식으로 안내ᄒᆞ쿠다.</p>
+        <p id="feedback-ko" lang="ko"><strong>한국어</strong><br>Google 설문지에서는 제주어를 지원하지 않아 한국어 피드백 양식으로 안내합니다.</p>
+        <a lang="ko" target="_blank" rel="noopener noreferrer">한국어 양식 열기 ↗</a>
+      </div>
+      <button type="button" aria-label="안내 닫기">×</button>
+    </div>`;
+    const openForm = dialog.querySelector("a");
+    openForm.href = event.currentTarget.href;
+    openForm.addEventListener("click", () => dialog.close());
+    dialog.querySelector("button").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("close", () => dialog.remove());
+    document.body.append(dialog);
+    dialog.showModal();
+  }
+
   function styleHistoricalInput(element) {
     if (element.matches("input[type=text], input[type=search], input:not([type]), textarea")) {
       element.classList.toggle("historical-hangul-input", historicalJamo.test(element.value));
@@ -93,5 +129,5 @@ const MooseLocale = (() => {
     refreshDismissal();
     document.querySelectorAll("input, textarea").forEach(styleHistoricalInput);
   });
-  return { normalize, fromUrl, format, scheduleRefreshDate, apply };
+  return { normalize, fromUrl, format, scheduleRefreshDate, apply, koreanForm, configureFeedback };
 })();

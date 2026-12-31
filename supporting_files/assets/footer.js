@@ -12,7 +12,7 @@ function renderSiteFooter(language) {
     const link = document.createElement("a");
     link.textContent = labels[i];
     if (page.startsWith("https:")) {
-      link.href = page;
+      MooseLocale.configureFeedback(link, language, page);
       link.target = "_blank";
       link.rel = "noopener noreferrer";
     } else {
