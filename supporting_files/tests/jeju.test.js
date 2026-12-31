@@ -13,8 +13,21 @@ const context = vm.createContext({
   document: { addEventListener() {} },
   window: { addEventListener() {} },
 });
+// Schedule tools initialize the inline script before any browser locale exists.
+const feedback = index.match(/const FEEDBACK_FORM_URLS = \{[\s\S]*?\n    \};/);
+assert.ok(feedback, "Missing feedback links");
+vm.runInContext(feedback[0], context);
 vm.runInContext(read("supporting_files/assets/locales/jje.js"), context);
 vm.runInContext(read("supporting_files/assets/locales/languages.js"), context);
+const koreanUrl = vm.runInContext("FEEDBACK_FORM_URLS.ko", context);
+assert.match(koreanUrl, /^https:\/\/forms\.gle\/.+/);
+const link = context.link = {};
+vm.runInContext('MooseLocale.configureFeedback(link, "jje", FEEDBACK_FORM_URLS.en)', context);
+assert.equal(link.href, koreanUrl);
+assert.equal(typeof link.onclick, "function");
+vm.runInContext('MooseLocale.configureFeedback(link, "ko", FEEDBACK_FORM_URLS.ko)', context);
+assert.equal(link.href, koreanUrl);
+assert.equal(link.onclick, null);
 vm.runInContext(index.slice(index.indexOf("    const translations = "), index.indexOf("    const faqContent = ")), context);
 function extract(source, name) {
   const start = source.indexOf("    const " + name + " = ");

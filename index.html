@@ -2351,7 +2351,8 @@ function stationMinute(id, date, minute) {
     const FEEDBACK_FORM_URLS = {
       en: "https://forms.gle/vas2DaTwrqiZf6SHA",
       es: "https://forms.gle/xZF6E7KLynjWUdkdA",
-      ko: MooseLocale.koreanForm,
+      // The schedule builder evaluates this script without browser locale assets.
+      get ko() { return MooseLocale.koreanForm; },
     };
     const DEBUG_TIMEZONE_STORAGE_KEY = "moose-debug-timezone-v1";
     const DEBUG_PASSWORDS = new Set(["youareamoose", "you are a moose"]);
